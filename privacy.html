@@ -9,6 +9,8 @@
     content="Privacy Policy for QuickTally, a privacy-first, offline-capable personal expense, budget, and bill tracker for Android." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -96,12 +98,20 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #2374d9 0%, #1a65c2 55%, #124a91 100%);
+      background: #0f1d36;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(26, 101, 194, 0.28);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
       flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-links {
@@ -396,15 +406,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
-            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
-            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
-            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
-            <rect x="20" y="34" width="15" height="3.5" rx="1.75" fill="#CBD5E1" />
-            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
-            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <img src="logo.png" alt="" width="36" height="36" />
         </span>
         <span>QuickTally</span>
       </a>
@@ -603,14 +605,7 @@
     <div class="container footer-inner">
       <a href="index.html" class="brand" style="font-size: 0.98rem;">
         <span class="brand-icon" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="18" height="18" fill="none">
-            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
-            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
-            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
-            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
-            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <img src="logo.png" alt="" width="28" height="28" />
         </span>
         <span>QuickTally</span>
       </a>

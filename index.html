@@ -9,6 +9,8 @@
     content="Offline expense tracker, budget planner, receipt scanner & home widgets. Track daily spending, manage budgets, and stay ahead of bills privately on your device." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -106,12 +108,20 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #2374d9 0%, #1a65c2 55%, #124a91 100%);
+      background: #0f1d36;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(26, 101, 194, 0.28);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
       flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-links {
@@ -867,6 +877,173 @@
       color: var(--primary);
     }
 
+    /* Interactive Screenshot Cards & Fullscreen Lightbox */
+    #screens .screen-card,
+    .phone-mockup,
+    .spotlight-phone {
+      cursor: zoom-in;
+    }
+
+    #screens .screen-card:focus-visible,
+    .phone-mockup:focus-visible,
+    .spotlight-phone:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 18, 34, 0.92);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .lightbox-meta {
+      min-width: 0;
+    }
+
+    .lightbox-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .lightbox-title {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lightbox-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .lightbox-body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .lightbox-img-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      display: block;
+      max-height: calc(100vh - 120px);
+      max-width: min(86vw, 440px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 22px;
+      background: #0f172a;
+      border: 4px solid #1e293b;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .lightbox.is-open .lightbox-img {
+      transform: scale(1);
+    }
+
+    .lightbox-nav {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    @media (max-width: 600px) {
+      .lightbox {
+        padding: 14px;
+      }
+
+      .lightbox-nav {
+        position: fixed;
+        bottom: 20px;
+        z-index: 102;
+      }
+
+      .lightbox-nav.prev {
+        left: 20px;
+      }
+
+      .lightbox-nav.next {
+        right: 20px;
+      }
+
+      .lightbox-img {
+        max-height: calc(100vh - 140px);
+        max-width: 92vw;
+      }
+    }
+
     /* Responsive Breakpoints */
     @media (min-width: 768px) {
       .nav-links {
@@ -917,15 +1094,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
-            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
-            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
-            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
-            <rect x="20" y="34" width="15" height="3.5" rx="1.75" fill="#CBD5E1" />
-            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
-            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <img src="logo.png" alt="" width="36" height="36" />
         </span>
         <span>QuickTally</span>
       </a>
@@ -961,9 +1130,11 @@
 
           <div class="hero-actions">
             <a href="#download" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.3l-.1.1zm11.8 11.8l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.5 0 2l-3.4 2-.1-.1zm.1 0L12.6 11.3 3.6 20.3c.3.4.9.4 1.5.1l10.4-6.2zm0-4.4L5.1 3.6c-.6-.3-1.2-.3-1.5.1l9 9 2.9-2.9z" />
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M3.6 2.6C3.2 3 3 3.6 3 4.3v15.4c0 .7.2 1.3.6 1.7l9.2-9.4L3.6 2.6z" fill="currentColor" fill-opacity="0.95" />
+                <path d="M4.6 2.1l8.7 9.1 2.9-2.9L5.8 2.3c-.5-.3-.9-.3-1.2-.2z" fill="currentColor" fill-opacity="0.82" />
+                <path d="M16.2 15.7l-2.9-2.9-8.7 9.1c.3.1.7.1 1.2-.2l10.4-6z" fill="currentColor" fill-opacity="0.72" />
+                <path d="M20.4 10.9l-3.4-2-3 3.1 3 3.1 3.4-2c.8-.5.8-1.7 0-2.2z" fill="currentColor" />
               </svg>
               <span>Download on Google Play</span>
             </a>
@@ -1490,9 +1661,11 @@
           <div class="cta-actions">
             <!-- Replace href="#download" below with your live Google Play URL once published -->
             <a href="#top" class="btn btn-white">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="#01875f" aria-hidden="true">
-                <path
-                  d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.3l-.1.1zm11.8 11.8l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.5 0 2l-3.4 2-.1-.1zm.1 0L12.6 11.3 3.6 20.3c.3.4.9.4 1.5.1l10.4-6.2zm0-4.4L5.1 3.6c-.6-.3-1.2-.3-1.5.1l9 9 2.9-2.9z" />
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M3.6 2.6C3.2 3 3 3.6 3 4.3v15.4c0 .7.2 1.3.6 1.7l9.2-9.4L3.6 2.6z" fill="#4285F4" />
+                <path d="M4.6 2.1l8.7 9.1 2.9-2.9L5.8 2.3c-.5-.3-.9-.3-1.2-.2z" fill="#34A853" />
+                <path d="M16.2 15.7l-2.9-2.9-8.7 9.1c.3.1.7.1 1.2-.2l10.4-6z" fill="#EA4335" />
+                <path d="M20.4 10.9l-3.4-2-3 3.1 3 3.1 3.4-2c.8-.5.8-1.7 0-2.2z" fill="#FBBC04" />
               </svg>
               <span>Get QuickTally on Google Play</span>
             </a>
@@ -1508,14 +1681,7 @@
     <div class="container footer-inner">
       <div class="brand" style="font-size: 0.98rem;">
         <span class="brand-icon" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="18" height="18" fill="none">
-            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
-            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
-            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
-            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
-            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <img src="logo.png" alt="" width="28" height="28" />
         </span>
         <span>QuickTally</span>
       </div>
@@ -1532,6 +1698,155 @@
       <div>© 2026 QuickTally · Offline Expense Tracker</div>
     </div>
   </footer>
+
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div id="screenLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <div id="lightboxLabel" class="lightbox-label"></div>
+        <div id="lightboxTitle" class="lightbox-title"></div>
+      </div>
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close full-screen preview">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div class="lightbox-body">
+      <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      </div>
+
+      <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const triggers = Array.from(
+        document.querySelectorAll('.phone-mockup, #screens .screen-card, .spotlight-phone')
+      ).filter(function (el) {
+        return Boolean(el.querySelector('img'));
+      });
+      const lightbox = document.getElementById('screenLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxLabel = document.getElementById('lightboxLabel');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+
+      if (!triggers.length || !lightbox) return;
+
+      let currentIndex = 0;
+      let lastFocused = null;
+
+      function getMeta(el) {
+        const img = el.querySelector('img');
+        const cardLabel = el.querySelector('.screen-card-label');
+        const cardTitle = el.querySelector('.screen-card-title');
+        const spotlightRow = el.closest('.spotlight-row');
+        const spotlightKicker = spotlightRow ? spotlightRow.querySelector('.section-kicker') : null;
+        const spotlightHeading = spotlightRow ? spotlightRow.querySelector('h3') : null;
+
+        const label = cardLabel
+          ? cardLabel.textContent.trim()
+          : spotlightKicker
+            ? spotlightKicker.textContent.trim()
+            : 'QuickTally App';
+
+        const title = cardTitle
+          ? cardTitle.textContent.trim()
+          : (img && img.alt ? img.alt.trim() : '') || (spotlightHeading ? spotlightHeading.textContent.trim() : 'App Screenshot');
+
+        return { img: img, label: label, title: title };
+      }
+
+      function renderSlide(index) {
+        currentIndex = (index + triggers.length) % triggers.length;
+        const meta = getMeta(triggers[currentIndex]);
+
+        lightboxImg.src = meta.img ? meta.img.src : '';
+        lightboxImg.alt = meta.img ? meta.img.alt : meta.title;
+        lightboxLabel.textContent = meta.label + ' · ' + (currentIndex + 1) + ' / ' + triggers.length;
+        lightboxTitle.textContent = meta.title;
+      }
+
+      function openLightbox(index, triggerEl) {
+        lastFocused = triggerEl || document.activeElement;
+        renderSlide(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      triggers.forEach(function (el, index) {
+        const meta = getMeta(el);
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'View ' + meta.title + ' full screen');
+
+        el.addEventListener('click', function () {
+          openLightbox(index, el);
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(index, el);
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', function () {
+        renderSlide(currentIndex - 1);
+      });
+      nextBtn.addEventListener('click', function () {
+        renderSlide(currentIndex + 1);
+      });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-body') || e.target.classList.contains('lightbox-img-wrap')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          renderSlide(currentIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          renderSlide(currentIndex + 1);
+        }
+      });
+    })();
+  </script>
 
 </body>
 
