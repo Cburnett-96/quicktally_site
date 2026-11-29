@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — QuickTally</title>
+  <meta name="description"
+    content="Privacy Policy for QuickTally, a privacy-first, offline-capable personal expense, budget, and bill tracker for Android." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9fd;
+      --surface: #ffffff;
+      --surface-soft: #edf3fa;
+      --surface-tint: #e2ecf8;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #5b6b82;
+      --border: #dce5f0;
+      --primary: #1a65c2;
+      --primary-dark: #134e99;
+      --primary-soft: rgba(26, 101, 194, 0.1);
+      --green: #1e8e4e;
+      --green-soft: rgba(30, 142, 78, 0.11);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 249, 253, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2374d9 0%, #1a65c2 55%, #124a91 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(26, 101, 194, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -6px rgba(26, 101, 194, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Legal Hero */
+    .legal-hero {
+      padding: 52px 0 36px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(26, 101, 194, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(30, 142, 78, 0.08) 0%, transparent 38%),
+        var(--bg);
+    }
+
+    .legal-hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid rgba(26, 101, 194, 0.18);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .legal-hero h1 {
+      margin: 18px 0 0;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .legal-intro {
+      margin: 14px 0 0;
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+    }
+
+    .meta-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .meta-value {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .meta-value code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      color: var(--primary-dark);
+    }
+
+    /* Legal Content */
+    .legal-section {
+      padding: 12px 0 72px;
+    }
+
+    .legal-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .policy-block {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-block:first-child {
+      padding-top: 4px;
+    }
+
+    .policy-block:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    .policy-block h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .policy-block p {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+    }
+
+    .policy-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-block ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .policy-block ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-block li {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+    }
+
+    .policy-block strong {
+      color: var(--ink);
+    }
+
+    .policy-block code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .inline-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      color: var(--primary-dark);
+    }
+
+    .cross-link-bar {
+      max-width: 820px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .legal-card {
+        padding: 40px 44px;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
+            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
+            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
+            <rect x="20" y="34" width="15" height="3.5" rx="1.75" fill="#CBD5E1" />
+            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
+            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>QuickTally</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screens">Screenshots</a>
+        <a href="index.html#themes">Themes</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="privacy.html" class="active" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+
+      <a href="index.html#download" class="btn btn-primary btn-sm">Get on Android</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="legal-hero">
+      <div class="container">
+        <div class="legal-hero-inner">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Privacy-First · Offline-Capable
+          </span>
+          <h1>Privacy Policy for QuickTally</h1>
+          <p class="legal-intro">
+            QuickTally ("we", "our", or "the App") is built as a privacy-first, offline-capable personal expense,
+            budget, and bill tracker. This Privacy Policy explains what information the App accesses on your device, how
+            it is handled, and your choices.
+          </p>
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <div class="meta-label">Effective Date</div>
+              <div class="meta-value">November 29, 2026</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Developer</div>
+              <div class="meta-value">OrbotzZ</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">App Package</div>
+              <div class="meta-value"><code>com.orbotzz.quicktally.app</code></div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Contact Email</div>
+              <div class="meta-value">orbotzzsupport@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Content -->
+    <section class="legal-section">
+      <div class="container">
+        <article class="legal-card">
+          <div class="policy-block">
+            <h2>1. Information You Enter Stays on Your Device</h2>
+            <p>
+              QuickTally does <strong>not</strong> require an account, login, or cloud registration, and we do
+              <strong>not</strong> operate servers that collect or store your personal financial records.
+            </p>
+            <p>
+              All data you enter or manage in QuickTally is stored locally on your device, including:
+            </p>
+            <ul>
+              <li>Expense and income transactions, notes, dates, and custom categories</li>
+              <li>Budgets, budget cycle settings, and currency preferences</li>
+              <li>Plans records (recurring bills/income, savings goals, credit cards, loans, and IOUs)</li>
+              <li>App preferences, custom reminder messages, and QuickRecap viewing history</li>
+            </ul>
+            <p>
+              Because this data remains on your device, we cannot view, access, or recover your financial records on our
+              servers.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>2. Backups, Exports, and Sharing</h2>
+            <ul>
+              <li>
+                <strong>Manual Backups &amp; CSV Exports:</strong> When you create a <code>.qtbk</code> backup file,
+                export a CSV spreadsheet, or share a QuickRecap image card, those files are generated locally on your
+                device and saved or shared <strong>only</strong> when and where you explicitly choose using Android's
+                system file picker or share sheet.
+              </li>
+              <li>
+                <strong>Android System Backup:</strong> Depending on your device settings, Android's standard OS
+                backup/device-transfer system (<code>allowBackup</code>) may include local app data under your personal
+                Google account settings. You can manage this in your device's system backup settings.
+              </li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h2>3. Receipt Scanning &amp; Photo Selection</h2>
+            <ul>
+              <li>
+                <strong>On-Device Scanning &amp; OCR:</strong> QuickTally uses Google Play Services / ML Kit Document
+                Scanner and Text Recognition to read totals, dates, and text from receipt images locally on your device.
+              </li>
+              <li>
+                <strong>No Broad Storage Access:</strong> When you upload an existing receipt photo, QuickTally uses
+                Android's standard system media/document picker rather than requesting broad storage access.
+              </li>
+              <li>
+                <strong>Google Play Services Components:</strong> While QuickTally itself does not send your financial
+                records to developer servers, Google Play Services / ML Kit may use <code>INTERNET</code> and
+                <code>ACCESS_NETWORK_STATE</code> permissions as managed by Android and Google Play Services to install
+                or maintain on-device ML components. Please review <a href="https://policies.google.com/privacy"
+                  target="_blank" rel="noopener noreferrer" class="inline-link">Google's Privacy Policy</a> for details
+                on Google Play Services.
+              </li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h2>4. Notifications</h2>
+            <p>
+              If you enable daily logging reminders or bill due-date reminders, QuickTally requests the
+              <code>POST_NOTIFICATIONS</code> permission strictly to schedule and display local notifications on your
+              device.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>5. Purchases &amp; Subscriptions (Google Play Billing)</h2>
+            <p>
+              If optional paid upgrades or subscriptions (such as <strong>QuickTally Pro</strong>) are offered in the
+              App, all payments, free trials, renewals, and restorations are processed directly by <strong>Google
+                Play</strong>. We do not collect, process, or store your credit card numbers or billing credentials.
+              Google Play shares only non-sensitive purchase entitlement/verification tokens needed to unlock Pro
+              features on your device.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>6. Third-Party Advertising &amp; Analytics</h2>
+            <p>
+              QuickTally does <strong>not</strong> display third-party ads and does <strong>not</strong> include
+              third-party advertising trackers or ad SDKs.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>7. Data Deletion &amp; Retention</h2>
+            <p>You have full control over your data:</p>
+            <ul>
+              <li>Edit or delete individual transactions, categories, backups, or Plans items anytime inside the App.
+              </li>
+              <li>Use <strong>Settings → Clear All Data</strong> to erase local ledger records.</li>
+              <li>Uninstall the App to remove local app storage from your device (external <code>.qtbk</code> or CSV
+                files you previously saved to device folders or cloud drives remain wherever you stored them).</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h2>8. Children's Privacy</h2>
+            <p>
+              QuickTally is a general personal finance utility and is not directed to children under the age of 13 (or
+              the applicable minimum age in your jurisdiction). We do not knowingly collect personal information from
+              children.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>9. Changes to This Privacy Policy</h2>
+            <p>
+              We may update this Privacy Policy as QuickTally adds new features (such as optional upgrades). Any changes
+              will be posted on this page with an updated effective date.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>10. Contact Us</h2>
+            <p>
+              If you have questions about this Privacy Policy, contact us at:<br />
+              <strong>orbotzzsupport@gmail.com</strong>
+            </p>
+          </div>
+        </article>
+
+        <div class="cross-link-bar">
+          <span>Want to review the license and usage terms?</span>
+          <a href="terms.html" class="inline-link">Read Terms of Service →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand" style="font-size: 0.98rem;">
+        <span class="brand-icon" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="18" height="18" fill="none">
+            <rect x="13" y="10" width="38" height="44" rx="9" fill="#ffffff" fill-opacity="0.96" />
+            <rect x="20" y="19" width="16" height="4" rx="2" fill="#1A65C2" />
+            <rect x="20" y="27" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
+            <circle cx="43" cy="43" r="11" fill="#1E8E4E" />
+            <path d="M38.5 43.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>QuickTally</span>
+      </a>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+
+      <div>© 2026 QuickTally · Offline Expense Tracker</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
