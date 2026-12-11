@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickTally — Track every expense in seconds</title>
+  <title>QuickTally — Track every expense and income in seconds</title>
   <meta name="description"
-    content="Offline expense tracker, budget planner, receipt scanner & home widgets. Track daily spending, manage budgets, and stay ahead of bills privately on your device." />
+    content="Private offline expense tracker, budget planner, bills & auto-detect alerts. Track every expense and income in seconds—100% private and offline on Android phones and tablets." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -999,6 +999,328 @@
       transform: scale(1);
     }
 
+    .lightbox.is-landscape .lightbox-topbar,
+    .lightbox.is-landscape .lightbox-body {
+      max-width: 1120px;
+    }
+
+    .lightbox.is-landscape .lightbox-img {
+      max-width: min(88vw, 1020px);
+      max-height: calc(100vh - 130px);
+      border-radius: 16px;
+    }
+
+    /* Tablet & Large-Screen Showcase */
+    .tablet-showcase {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tablet-showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tablet-showcase-head h3 {
+      margin: 4px 0 0;
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .tablet-showcase-head p {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    .tablet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .tablet-card {
+      margin: 0;
+      background: linear-gradient(160deg, #eff5fc 0%, #dce9f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tablet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #b7c8dd;
+    }
+
+    .tablet-card:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .tablet-frame {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 7px;
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.28);
+    }
+
+    .tablet-screen {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 5 / 3;
+      background: #0f172a;
+    }
+
+    .tablet-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .tablet-card-meta {
+      padding: 0 4px;
+    }
+
+    .tablet-card-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+    }
+
+    .tablet-card-title {
+      margin: 3px 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tablet-card-desc {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Free vs Pro Summary */
+    .tier-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.pro {
+      background: linear-gradient(155deg, #f3f8ff 0%, #e7f1fd 100%);
+      border-color: rgba(26, 101, 194, 0.3);
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tier-card h4 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .tier-card.pro .tier-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .tier-card p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Comparison Table Section */
+    .compare-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .compare-table thead th {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--surface-soft);
+      white-space: nowrap;
+    }
+
+    .compare-table thead th:not(:first-child),
+    .compare-table tbody td:not(:first-child) {
+      text-align: center;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .compare-table tbody td {
+      color: var(--ink-secondary);
+    }
+
+    .compare-table .col-qt {
+      background: rgba(26, 101, 194, 0.06);
+      color: var(--ink);
+      font-weight: 600;
+      border-left: 1px solid rgba(26, 101, 194, 0.16);
+      border-right: 1px solid rgba(26, 101, 194, 0.16);
+    }
+
+    .compare-table thead .col-qt {
+      background: rgba(26, 101, 194, 0.13);
+      color: var(--primary-dark);
+    }
+
+    .compare-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary);
+      color: #ffffff;
+      vertical-align: middle;
+    }
+
+    .compare-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .compare-cross {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.12);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .compare-footnote {
+      margin: 14px 4px 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 768px) {
+      .tablet-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tablet-card.featured {
+        grid-column: span 2;
+      }
+
+      .tier-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .tablet-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .tablet-card.featured {
+        grid-column: span 3;
+      }
+
+      .tablet-card:not(.featured) {
+        grid-column: span 2;
+      }
+    }
+
     .lightbox-nav {
       width: 44px;
       height: 44px;
@@ -1102,6 +1424,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
         <a href="#screens">Screenshots</a>
+        <a href="#compare">Compare</a>
         <a href="#themes">Themes</a>
         <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy Policy</a>
@@ -1119,13 +1442,13 @@
         <div>
           <span class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            100% Offline · No Account · Android
+            100% Offline · No Account · Phone &amp; Tablet
           </span>
-          <h1>Track every expense in seconds.</h1>
-          <p class="hero-tagline">Offline expense tracker, budget planner, receipt scanner &amp; home widgets.</p>
+          <h1>Track every expense and income in seconds.</h1>
+          <p class="hero-tagline">Private offline expense tracker, budget planner, bills &amp; auto-detect alerts.</p>
           <p class="hero-desc">
-            QuickTally helps you record daily spending, manage budgets, and stay ahead of bills in seconds—without
-            creating an account or uploading your financial records to the cloud.
+            QuickTally is an on-device Material 3 finance tracker built for fast one-handed phone use and productive
+            tablet layouts. No accounts, no cloud servers, and no ads—your data stays strictly on your device.
           </p>
 
           <div class="hero-actions">
@@ -1150,7 +1473,7 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              One-handed thumb-zone UI
+              Transaction Auto-Detect
             </span>
             <span class="hero-pill-item">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -1158,7 +1481,7 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              Zero cloud uploads
+              App Lock &amp; Privacy Shield
             </span>
             <span class="hero-pill-item">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -1166,7 +1489,15 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              10 languages &amp; RTL
+              Phone &amp; Tablet Layouts
+            </span>
+            <span class="hero-pill-item">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
+                  clip-rule="evenodd" />
+              </svg>
+              10 Languages &amp; RTL
             </span>
           </div>
         </div>
@@ -1199,10 +1530,11 @@
       <div class="container">
         <div class="section-head centered">
           <div class="section-kicker">Inside QuickTally</div>
-          <h2 class="section-title">Designed for comfortable one-handed control.</h2>
+          <h2 class="section-title">Designed for comfortable one-handed control—and productive large screens.</h2>
           <p class="section-sub">
-            Every screen keeps your thumb-zone controls within easy reach—from rapid numpad entry and home widgets to
-            offline local search and shareable recaps.
+            Every screen keeps your thumb-zone controls within easy reach on phones, and expands into adaptive 2-column
+            layouts with Docked Quick Entry and a Navigation Rail on tablets and foldables. Tap any screenshot to view
+            full screen.
           </p>
         </div>
 
@@ -1322,7 +1654,7 @@
           <figure class="screen-card" style="margin:0;">
             <div>
               <div class="screen-card-label">Data &amp; Backup</div>
-              <figcaption class="screen-card-title">CSV &amp; encrypted .qtbk</figcaption>
+              <figcaption class="screen-card-title">CSV, Excel &amp; .qtbackup</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1333,6 +1665,99 @@
             </div>
           </figure>
         </div>
+
+        <!-- Tablet & Large-Screen Showcase -->
+        <div class="tablet-showcase">
+          <div class="tablet-showcase-head">
+            <div>
+              <div class="section-kicker">Tablet, Foldable &amp; Landscape UI</div>
+              <h3>Adaptive large-screen layouts built for productivity.</h3>
+              <p>
+                Docked Quick Entry with keyboard support, 2-column splits, and a handedness-aware Navigation Rail make
+                reviewing budgets, plans, and multi-year analytics effortless on tablets.
+              </p>
+            </div>
+          </div>
+
+          <div class="tablet-grid" aria-label="QuickTally tablet and large-screen screenshots">
+            <figure class="tablet-card featured">
+              <div class="tablet-frame">
+                <div class="tablet-screen">
+                  <img src="tablet_images/mainledgertab.jpg"
+                    alt="QuickTally tablet Main Ledger with Docked Quick Entry and 2-column split" loading="lazy" />
+                </div>
+              </div>
+              <div class="tablet-card-meta">
+                <div class="tablet-card-label">Tablet · Main Ledger</div>
+                <figcaption class="tablet-card-title">2-column Ledger &amp; Docked Quick Entry</figcaption>
+                <p class="tablet-card-desc">Log expenses with the docked calculator pad alongside your live balance,
+                  filters, and Navigation Rail.</p>
+              </div>
+            </figure>
+
+            <figure class="tablet-card featured">
+              <div class="tablet-frame">
+                <div class="tablet-screen">
+                  <img src="tablet_images/plabtab.jpg"
+                    alt="QuickTally tablet Plans hub showing recurring bills, savings goals, credit cards, loans, and IOUs"
+                    loading="lazy" />
+                </div>
+              </div>
+              <div class="tablet-card-meta">
+                <div class="tablet-card-label">Tablet · Plans &amp; Bills</div>
+                <figcaption class="tablet-card-title">Bills, Goals, Cards, Loans &amp; IOUs</figcaption>
+                <p class="tablet-card-desc">Track recurring schedules, due-soon banners, card utilization, and balance
+                  calculators in one wide view.</p>
+              </div>
+            </figure>
+
+            <figure class="tablet-card">
+              <div class="tablet-frame">
+                <div class="tablet-screen">
+                  <img src="tablet_images/analyticstab.jpg"
+                    alt="QuickTally tablet Analytics showing interactive doughnut and trend charts" loading="lazy" />
+                </div>
+              </div>
+              <div class="tablet-card-meta">
+                <div class="tablet-card-label">Tablet · Analytics</div>
+                <figcaption class="tablet-card-title">Interactive Charts &amp; Drill-Down</figcaption>
+                <p class="tablet-card-desc">Explore doughnut &amp; trend charts and tap any category to inspect its
+                  transactions.</p>
+              </div>
+            </figure>
+
+            <figure class="tablet-card">
+              <div class="tablet-frame">
+                <div class="tablet-screen">
+                  <img src="tablet_images/quickrecap.jpg"
+                    alt="QuickTally tablet QuickRecap monthly and yearly financial summary stories" loading="lazy" />
+                </div>
+              </div>
+              <div class="tablet-card-meta">
+                <div class="tablet-card-label">Tablet · QuickRecap</div>
+                <figcaption class="tablet-card-title">Monthly &amp; Yearly Stories</figcaption>
+                <p class="tablet-card-desc">Review top categories, peak spending days, savings rate, and shareable
+                  recap cards.</p>
+              </div>
+            </figure>
+
+            <figure class="tablet-card">
+              <div class="tablet-frame">
+                <div class="tablet-screen">
+                  <img src="tablet_images/settingstab.jpg"
+                    alt="QuickTally tablet Settings showing App Lock, Auto-Detect, AES-256 backups, and 10 languages"
+                    loading="lazy" />
+                </div>
+              </div>
+              <div class="tablet-card-meta">
+                <div class="tablet-card-label">Tablet · Settings &amp; Vault</div>
+                <figcaption class="tablet-card-title">Security, Auto-Backup &amp; Themes</figcaption>
+                <p class="tablet-card-desc">Configure App Lock, Transaction Auto-Detect, AES-256 auto-backups, and 10
+                  offline languages.</p>
+              </div>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1342,34 +1767,35 @@
         <div class="section-head">
           <div class="section-kicker">Key Features</div>
           <h2 class="section-title">Everything you need to stay on top of daily spending.</h2>
-          <p class="section-sub">Fast entry, on-device receipt scanning, bill planning, widgets, and private analytics
-            built into one lightweight Android app.</p>
+          <p class="section-sub">Fast logging, on-device auto-detect alerts, App Lock, multi-page receipt OCR, bill
+            planning, home widgets, and private analytics—built into one offline Material 3 app.</p>
         </div>
 
         <div class="spotlights">
           <!-- Spotlight 1 -->
           <div class="spotlight-row">
             <div class="spotlight-copy">
-              <div class="section-kicker">Speed &amp; Ergonomics</div>
-              <h3>Log transactions in seconds—or scan a receipt on-device.</h3>
+              <div class="section-kicker">Fast Logging, Auto-Detect &amp; Security</div>
+              <h3>Log in seconds, auto-detect wallet alerts, or scan receipts on-device.</h3>
               <p>
-                Built for comfortable one-handed use with a thumb-zone calculator numpad, left- or right-handed layout
-                support, and instant search and filters.
+                Built for comfortable one-handed control with a thumb-zone calculator keypad, opt-in Transaction
+                Auto-Detect, and biometric App Lock with Recent Apps Privacy Shield.
               </p>
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Fast thumb-zone numpad with built-in math operators and quick category chips.</span>
+                  <span><strong>Transaction Auto-Detect:</strong> Opt-in on-device alerts for Google Wallet (Free) and
+                    banking/wallet apps (Pro) with 1-tap Save, Edit, or Dismiss actions.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Capture a receipt photo or upload an image to extract the amount, date, and merchant note
-                    locally.</span>
+                  <span>Thumb-zone Left/Right-Handed layout, built-in calculator keypad (+ − × ÷), haptics, and swipe
+                    actions (edit, duplicate, undo).</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Switch between compact or grid ledger views with deep filters by type, cycle, and custom
-                    categories.</span>
+                  <span>Multi-page Receipt Scanner &amp; photo OCR to pre-fill amount, date, and note locally, plus
+                    instant full-text search and deep filters.</span>
                 </li>
               </ul>
             </div>
@@ -1394,25 +1820,27 @@
           <!-- Spotlight 2 -->
           <div class="spotlight-row reverse">
             <div class="spotlight-copy">
-              <div class="section-kicker">Plans &amp; Home Widgets</div>
-              <h3>Stay ahead of bills and log right from your home screen.</h3>
+              <div class="section-kicker">Plans, Budgets &amp; Home Widgets</div>
+              <h3>Stay ahead of bills, payday cycles, and log right from your home screen.</h3>
               <p>
-                Keep recurring bills, installments, savings goals, credit cards, loans, and IOUs organized in one
-                place—and pin live widgets directly to your launcher.
+                Organize recurring bills, income, installments, savings goals, credit cards, loans, and IOUs alongside
+                unified Monthly &amp; Category Budgets—with 1-tap widgets and reminders.
               </p>
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Due-soon indicators, installment progress tracking, and timely due-date reminders.</span>
+                  <span>Weekly, Monthly, Bi-Monthly (2×/mo), Cycle-Synced, or Custom Weekday repeats like “Every 2nd
+                    Sunday” or “Last Friday” (Pro) with 1-tap logging or skip-cycle controls.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>1-tap Quick Add widget with Floating Quick Entry over your current screen.</span>
+                  <span>Savings Goals, Credit Card limits &amp; utilization, Loans, IOUs Lent balance calculator, and
+                    shareable Plan Cards (Playful, Casual, or Polite).</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>4×2 Live Summary and Plans &amp; Due Soon widgets to check totals and log bills in one
-                    tap.</span>
+                  <span>Unified Monthly (payday 1–31) &amp; Bi-Monthly budgets with 80%/over-budget alerts, plus Quick
+                    Entry (2×1–4×1) and 4×2 Live Summary &amp; Plans widgets (Pro).</span>
                 </li>
               </ul>
             </div>
@@ -1437,25 +1865,26 @@
           <!-- Spotlight 3 -->
           <div class="spotlight-row">
             <div class="spotlight-copy">
-              <div class="section-kicker">Budgets, Analytics &amp; QuickRecap</div>
-              <h3>Understand your spending trends without uploading a single byte.</h3>
+              <div class="section-kicker">Analytics, On-Device Q&amp;A &amp; QuickRecap</div>
+              <h3>Understand multi-year trends without uploading a single byte.</h3>
               <p>
-                Track overall and per-category budgets on custom monthly or biweekly cycles, query your ledger offline
-                with Ask QuickTally, and replay monthly or yearly recaps.
+                Explore interactive doughnut and trend charts across Weekly, Monthly/Cycle, Yearly, Custom, and All
+                Time views, query your ledger locally with Gemini Nano or Offline Search, and replay QuickRecap stories.
               </p>
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Interactive category breakdowns across weekly, monthly, yearly, and custom date ranges.</span>
+                  <span>Tap any category in Analytics to expand and inspect its underlying transactions directly.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Ask QuickTally compares years, summarizes totals, and inspects trends completely offline.</span>
+                  <span>Multi-year &amp; Plans Q&amp;A powered by local Gemini Nano (supported devices) with instant
+                    offline Local Search fallback.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Shareable monthly and yearly QuickRecap cards highlighting net flow, savings rate, and top
-                    categories.</span>
+                  <span>Monthly &amp; Yearly QuickRecap stories highlighting top categories, peak days, savings rate,
+                    and shareable cards.</span>
                 </li>
               </ul>
             </div>
@@ -1484,29 +1913,26 @@
             <div class="feature-icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 7V4h3" />
-                <path d="M20 7V4h-3" />
-                <path d="M4 17v3h3" />
-                <path d="M20 17v3h-3" />
-                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
             </div>
-            <h4>On-Device Receipt Scanner</h4>
-            <p>Snap a receipt or pick an existing photo to extract amount, date, and merchant note locally before
-              saving.</p>
+            <h4>Transaction Auto-Detect</h4>
+            <p>Opt-in on-device alerts for Google Wallet (Free) and banking/wallet apps (Pro) with instant Save, Edit,
+              or Dismiss actions—no bank logins needed.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </div>
-            <h4>Ask QuickTally Offline</h4>
-            <p>Query your ledger with zero internet—compare years, check due-soon bills, and inspect category totals
-              instantly.</p>
+            <h4>App Lock &amp; Privacy Shield</h4>
+            <p>Fingerprint/Face Unlock, 4-digit PIN, configurable auto-lock timer (Immediately to 5 min), and Recent
+              Apps Privacy Shield that hides previews and blocks screenshots.</p>
           </div>
 
           <div class="feature-card">
@@ -1516,9 +1942,40 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <h4>.qtbk Vault &amp; CSV Export</h4>
-            <p>Export or import CSV spreadsheets anytime, or save encrypted <code>.qtbk</code> backup files to your
-              vault or external storage.</p>
+            <h4>Free AES-256 Auto-Backups</h4>
+            <p>Automatic Daily, Weekly, or Monthly encrypted <code>.qtbackup</code> backups to your chosen folder &amp;
+              app vault, with passphrase-protected full restore.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h4>CSV, Excel (.xlsx) &amp; ODS Import</h4>
+            <p>Import spreadsheets with column mapping, duplicate checks, and an AI Conversion Helper (prompt + sample
+              CSV), plus Data Viewer and Ledger &amp; Plans CSV export.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V4h3" />
+                <path d="M20 7V4h-3" />
+                <path d="M4 17v3h3" />
+                <path d="M20 17v3h-3" />
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+              </svg>
+            </div>
+            <h4>Multi-Page OCR &amp; Local Q&amp;A</h4>
+            <p>Scan multi-page receipts or pick photos locally via ML Kit OCR, and ask multi-year ledger questions with
+              on-device Gemini Nano or offline Local Search.</p>
           </div>
 
           <div class="feature-card">
@@ -1530,16 +1987,144 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
             </div>
-            <h4>10 Languages + Full RTL</h4>
-            <p>Built for global comfort with 10 supported languages, full right-to-left layout support, font scaling,
-              and daily reminders.</p>
+            <h4>Adaptive Tablet UI &amp; 10 Languages</h4>
+            <p>Docked Quick Entry, keyboard support, 2-column splits, handedness-aware Navigation Rail, and instant
+              offline switching across 10 languages including Arabic RTL.</p>
+          </div>
+        </div>
+
+        <!-- Free vs QuickTally Pro Summary -->
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div class="tier-header">
+              <h4>Generous Free Core</h4>
+              <span class="tier-badge">Free Forever · No Ads</span>
+            </div>
+            <p>
+              Core tracking, Google Wallet auto-detect, App Lock &amp; Privacy Shield, multi-page OCR, analytics,
+              local Q&amp;A, encrypted &amp; automatic AES-256 backups, CSV/Excel/ODS import &amp; export, 10 languages,
+              10 Expense &amp; 5 Income categories, and 5 active Plans are completely free.
+            </p>
+          </div>
+
+          <div class="tier-card pro">
+            <div class="tier-header">
+              <h4>QuickTally Pro (Optional)</h4>
+              <span class="tier-badge">Annual or Lifetime</span>
+            </div>
+            <p>
+              Upgrade anytime for extra bank/wallet auto-detect apps, 4×2 Live Summary &amp; Plans widgets, unlimited
+              categories &amp; Plans, Auto-Log, custom weekday repeats, Pro themes (Dynamic, Ocean Navy,
+              Colorblind-Safe), Grid views, custom default summaries, QuickRecap replays, and custom reminder text.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Honest Comparison Table -->
+    <section id="compare" class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Honest Comparison</div>
+          <h2 class="section-title">A different trade-off.</h2>
+          <p class="section-sub">
+            Cloud budgeting platforms optimize for linked bank credentials and multi-user web sync. QuickTally is built
+            for people who want speed, on-device auto-detect &amp; OCR, and zero readable cloud ledgers—without
+            mandatory subscriptions.
+          </p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table" aria-label="Comparison between QuickTally and similar personal finance apps">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col" class="col-qt">QuickTally <span class="compare-badge">Offline-First</span></th>
+                <th scope="col">Simply Finance</th>
+                <th scope="col">YNAB</th>
+                <th scope="col">Monarch</th>
+                <th scope="col">Simplifi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>App price</td>
+                <td class="col-qt">Free core; optional Pro (Annual or Lifetime)</td>
+                <td>Free <em>(planned one-time)</em></td>
+                <td>$109/year</td>
+                <td>$99.99/year</td>
+                <td>Subscription; check price</td>
+              </tr>
+              <tr>
+                <td>Working model</td>
+                <td class="col-qt">100% On-device (Offline-first)</td>
+                <td>On-device + optional E2E sync</td>
+                <td>Cloud account</td>
+                <td>Cloud account</td>
+                <td>Quicken-hosted</td>
+              </tr>
+              <tr>
+                <td>No signup needed</td>
+                <td class="col-qt"><span class="compare-check" aria-label="Yes">✓</span></td>
+                <td><span class="compare-check" aria-label="Yes">✓</span></td>
+                <td><span class="compare-cross" aria-label="No">✕</span></td>
+                <td><span class="compare-cross" aria-label="No">✕</span></td>
+                <td><span class="compare-cross" aria-label="No">✕</span></td>
+              </tr>
+              <tr>
+                <td>Bank / wallet capture</td>
+                <td class="col-qt">On-device auto-detect &amp; OCR (no bank login)</td>
+                <td>Manual only (no OCR/auto-detect)</td>
+                <td>Bank login (optional)</td>
+                <td>Bank login (optional)</td>
+                <td>Bank login (optional)</td>
+              </tr>
+              <tr>
+                <td>Readable cloud ledger</td>
+                <td class="col-qt">None (your device only)</td>
+                <td>None (E2E encrypted sync)</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Backup &amp; portability</td>
+                <td class="col-qt">Free AES-256 auto-backup (<code>.qtbackup</code>), CSV / <code>.xlsx</code> / ODS</td>
+                <td>E2E sync / local export</td>
+                <td>Cloud sync + CSV</td>
+                <td>Cloud sync + CSV</td>
+                <td>Cloud sync + CSV</td>
+              </tr>
+              <tr>
+                <td>Sync across devices</td>
+                <td class="col-qt">Manual / folder backup (<code>.qtbackup</code>)</td>
+                <td>Optional (iCloud / SimplySync)</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Household collaboration</td>
+                <td class="col-qt"><span class="compare-cross" aria-label="No">✕</span></td>
+                <td><span class="compare-cross" aria-label="No">✕</span></td>
+                <td><span class="compare-check" aria-label="Yes">✓</span></td>
+                <td><span class="compare-check" aria-label="Yes">✓</span></td>
+                <td><span class="compare-cross" aria-label="No">✕</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-footnote">
+          Comparison reflects publicly available product details and published annual US pricing as of late 2026;
+          competitor prices, plans, and features may vary by region or change over time. All trademarks belong to their
+          respective owners.
+        </p>
+      </div>
+    </section>
+
     <!-- Material 3 Themes & Personalization -->
-    <section id="themes" class="section section-surface">
+    <section id="themes" class="section">
       <div class="container">
         <div class="section-head centered">
           <div class="section-kicker">Personalized &amp; Multilingual</div>
@@ -1595,17 +2180,21 @@
         </div>
 
         <div class="personalize-strip">
-          <span class="meta-pill">Light &amp; Dark Modes</span>
+          <span class="meta-pill">Light, Dark &amp; System Modes</span>
           <span class="meta-pill">Left- &amp; Right-Handed Layout</span>
-          <span class="meta-pill">Font Scaling</span>
-          <span class="meta-pill">Daily Reminder Schedules</span>
-          <span class="meta-pill">10 Languages + RTL</span>
+          <span class="meta-pill">4 Font Sizes (88%–130%)</span>
+          <span class="meta-pill">Daily Reminder Quick Buttons</span>
+          <span class="meta-pill">10 Offline Languages + Arabic RTL</span>
         </div>
+        <p class="section-sub" style="text-align: center; margin-top: 16px; font-size: 0.86rem;">
+          Instant offline switching across English, Filipino, Indonesian, Japanese, French, Arabic (RTL), German,
+          Simplified Chinese, Hindi, and Spanish.
+        </p>
       </div>
     </section>
 
     <!-- Static FAQ -->
-    <section id="faq" class="section">
+    <section id="faq" class="section section-surface">
       <div class="container">
         <div class="section-head centered">
           <div class="section-kicker">Frequently Asked Questions</div>
@@ -1615,36 +2204,54 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Does QuickTally require an account or internet connection?</summary>
-            <p>No. QuickTally works 100% offline with zero account creation. Your ledger, budgets, local search, and
-              QuickRecap summaries all stay privately on your Android device.</p>
+            <p>No. QuickTally works 100% offline with zero account creation, no cloud servers, and no ads. Your ledger,
+              budgets, Plans, App Lock, local Q&amp;A, and QuickRecap summaries all stay privately on your Android
+              device.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How does receipt scanning work without the cloud?</summary>
-            <p>You can capture a receipt photo or pick an existing image from your device. QuickTally extracts the
-              amount, date, and merchant note on-device so you can review and save it without uploading receipts to
-              external servers.</p>
+            <summary>How do Transaction Auto-Detect and Receipt Scanning work without the cloud?</summary>
+            <p>Transaction Auto-Detect is opt-in and runs 100% on-device using Android Notification Access strictly for
+              the banking or wallet apps you choose (Google Wallet is free; extra banking apps are available in Pro).
+              Multi-page Receipt Scanning uses local ML Kit OCR (and optional on-device Gemini Nano when available) so
+              notification text and receipt photos are never uploaded to external servers.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How can I back up or transfer my data to a new phone?</summary>
-            <p>You can create and restore encrypted <code>.qtbk</code> backup files in your backup vault or external
-              storage, and you can export or import CSV spreadsheets anytime from Settings.</p>
+            <summary>How can I back up or transfer my data to a new device?</summary>
+            <p>QuickTally includes free automatic AES-256 encrypted backups (Daily, Weekly, or Monthly) saved as
+              passphrase-protected <code>.qtbackup</code> files in your chosen folder and app vault. You can also import
+              CSV, Excel (<code>.xlsx</code>), and ODS spreadsheets with column mapping and duplicate checks, or export
+              your Ledger and Plans to CSV anytime.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does QuickTally support tablets, foldables, and landscape mode?</summary>
+            <p>Yes. On tablets, foldables, and landscape screens, QuickTally adapts with 2-column split views, Docked
+              Quick Entry with hardware keyboard support, and a handedness-aware Navigation Rail.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is included in the Free version vs. QuickTally Pro?</summary>
+            <p>Core tracking, Google Wallet auto-detect, App Lock &amp; Privacy Shield, multi-page OCR, analytics,
+              local Q&amp;A, automatic AES-256 encrypted backups, CSV/Excel/ODS import &amp; export, 10 languages, 10
+              Expense &amp; 5 Income categories, and 5 active Plans are free. Optional QuickTally Pro (Annual or
+              Lifetime) unlocks extra bank auto-detect apps, 4×2 Live Summary &amp; Plans widgets, unlimited categories
+              &amp; Plans, Auto-Log, custom weekday repeats, Pro themes (Dynamic, Ocean Navy, Colorblind-Safe), Grid
+              views, custom default summaries, QuickRecap replays, and custom reminder text.</p>
           </details>
 
           <details class="faq-item">
             <summary>What Android permissions does QuickTally request?</summary>
             <p>QuickTally follows a minimal-permission approach:
-
-              <br>- Notifications (`POST_NOTIFICATIONS`): Requested only if you choose to enable Daily Logging Reminders
-              or
-              Plans Due-Date Reminders.
-              <br>- Backups, CSV & Photo Uploads (No permission prompt): QuickTally uses Android's built-in system file
-              picker and Photo Picker, so it never asks for broad storage or gallery access.
-              <br>- Receipt Scanning: Uses Google Play Services' built-in Document Scanner only when you tap Scan
-              receipt,
-              so QuickTally does not request standalone camera permission in the background. (Google Play Services may
-              use standard network access solely to provide on-device OCR/scanner components.)
+              <br>- <strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Requested only if you enable Daily
+              Reminders, Plans Due Reminders, or Transaction Auto-Detect on Android 13+.
+              <br>- <strong>Notification Access (Opt-in):</strong> Off by default; requested only if you enable
+              Transaction Auto-Detect, reading strictly from your selected wallet/banking apps on-device.
+              <br>- <strong>Backups, CSV/Excel/ODS &amp; Photo Uploads:</strong> Uses Android's Storage Access
+              Framework (SAF) and Photo Picker, so it never asks for broad storage or gallery access.
+              <br>- <strong>Receipt Scanning:</strong> Uses Android's built-in ML Kit Document Scanner only when you tap
+              Scan Receipt.
             </p>
           </details>
         </div>
@@ -1652,13 +2259,13 @@
     </section>
 
     <!-- Download CTA Banner -->
-    <section id="download" class="section" style="padding-top: 12px;">
+    <section id="download" class="section" style="padding-top: 48px;">
       <div class="container">
         <div class="cta-box">
           <h2>Start tracking in seconds—privately.</h2>
           <p>
-            Offline expense tracker, budget planner, receipt scanner &amp; home widgets. Built for fast one-handed
-            control on Android.
+            Private offline expense tracker, budget planner, bills &amp; auto-detect alerts. Built for fast one-handed
+            phone control and productive tablet layouts on Android.
           </p>
           <div class="cta-actions">
             <!-- Replace href="#download" below with your live Google Play URL once published -->
@@ -1691,6 +2298,7 @@
       <div class="footer-links">
         <a href="#features">Features</a>
         <a href="#screens">Screenshots</a>
+        <a href="#compare">Compare</a>
         <a href="#themes">Themes</a>
         <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy Policy</a>
@@ -1743,7 +2351,7 @@
   <script>
     (function () {
       const triggers = Array.from(
-        document.querySelectorAll('.phone-mockup, #screens .screen-card, .spotlight-phone')
+        document.querySelectorAll('.phone-mockup, #screens .screen-card, #screens .tablet-card, .spotlight-phone')
       ).filter(function (el) {
         return Boolean(el.querySelector('img'));
       });
@@ -1762,11 +2370,13 @@
 
       function getMeta(el) {
         const img = el.querySelector('img');
-        const cardLabel = el.querySelector('.screen-card-label');
-        const cardTitle = el.querySelector('.screen-card-title');
+        const cardLabel = el.querySelector('.screen-card-label, .tablet-card-label');
+        const cardTitle = el.querySelector('.screen-card-title, .tablet-card-title');
         const spotlightRow = el.closest('.spotlight-row');
         const spotlightKicker = spotlightRow ? spotlightRow.querySelector('.section-kicker') : null;
         const spotlightHeading = spotlightRow ? spotlightRow.querySelector('h3') : null;
+        const isLandscape = el.classList.contains('tablet-card') ||
+          (img && img.naturalWidth > 0 && img.naturalWidth > img.naturalHeight);
 
         const label = cardLabel
           ? cardLabel.textContent.trim()
@@ -1778,13 +2388,14 @@
           ? cardTitle.textContent.trim()
           : (img && img.alt ? img.alt.trim() : '') || (spotlightHeading ? spotlightHeading.textContent.trim() : 'App Screenshot');
 
-        return { img: img, label: label, title: title };
+        return { img: img, label: label, title: title, isLandscape: isLandscape };
       }
 
       function renderSlide(index) {
         currentIndex = (index + triggers.length) % triggers.length;
         const meta = getMeta(triggers[currentIndex]);
 
+        lightbox.classList.toggle('is-landscape', Boolean(meta.isLandscape));
         lightboxImg.src = meta.img ? meta.img.src : '';
         lightboxImg.alt = meta.img ? meta.img.alt : meta.title;
         lightboxLabel.textContent = meta.label + ' · ' + (currentIndex + 1) + ' / ' + triggers.length;

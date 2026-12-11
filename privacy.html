@@ -291,6 +291,18 @@
       color: var(--ink);
     }
 
+    .policy-block h3 {
+      margin: 20px 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .policy-block h2 + h3 {
+      margin-top: 12px;
+    }
+
     .policy-block p {
       margin: 0 0 12px;
       font-size: 0.96rem;
@@ -431,31 +443,31 @@
         <div class="legal-hero-inner">
           <span class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Privacy-First · Offline-Capable
+            Privacy-First · Offline-First
           </span>
-          <h1>Privacy Policy for QuickTally</h1>
+          <h1>Privacy Policy — QuickTally</h1>
           <p class="legal-intro">
-            QuickTally ("we", "our", or "the App") is built as a privacy-first, offline-capable personal expense,
-            budget, and bill tracker. This Privacy Policy explains what information the App accesses on your device, how
-            it is handled, and your choices.
+            QuickTally (“we,” “our,” or “us”) is built as a private, offline-first personal finance tracker. We do not
+            operate user accounts, cloud sync servers, third-party analytics SDKs, or advertising trackers. Your
+            financial data stays on your device under your control.
           </p>
 
           <div class="meta-grid">
             <div class="meta-card">
               <div class="meta-label">Effective Date</div>
-              <div class="meta-value">November 29, 2026</div>
+              <div class="meta-value">December 11, 2026</div>
             </div>
             <div class="meta-card">
               <div class="meta-label">Developer</div>
-              <div class="meta-value">OrbotzZ</div>
+              <div class="meta-value">Orbotzz</div>
             </div>
             <div class="meta-card">
               <div class="meta-label">App Package</div>
               <div class="meta-value"><code>com.orbotzz.quicktally.app</code></div>
             </div>
             <div class="meta-card">
-              <div class="meta-label">Contact Email</div>
-              <div class="meta-value">orbotzzsupport@gmail.com</div>
+              <div class="meta-label">Contact</div>
+              <div class="meta-value"><a href="mailto:orbotzzsupport@gmail.com" class="inline-link">orbotzzsupport@gmail.com</a></div>
             </div>
           </div>
         </div>
@@ -467,127 +479,138 @@
       <div class="container">
         <article class="legal-card">
           <div class="policy-block">
-            <h2>1. Information You Enter Stays on Your Device</h2>
+            <h2>1. Data Stored on Your Device</h2>
             <p>
-              QuickTally does <strong>not</strong> require an account, login, or cloud registration, and we do
-              <strong>not</strong> operate servers that collect or store your personal financial records.
-            </p>
-            <p>
-              All data you enter or manage in QuickTally is stored locally on your device, including:
-            </p>
-            <ul>
-              <li>Expense and income transactions, notes, dates, and custom categories</li>
-              <li>Budgets, budget cycle settings, and currency preferences</li>
-              <li>Plans records (recurring bills/income, savings goals, credit cards, loans, and IOUs)</li>
-              <li>App preferences, custom reminder messages, and QuickRecap viewing history</li>
-            </ul>
-            <p>
-              Because this data remains on your device, we cannot view, access, or recover your financial records on our
-              servers.
+              All records you create in QuickTally—including expenses, income, categories, budgets, recurring plans,
+              debt/loan/credit-card/savings accounts, notes, and preferences—are stored locally on your Android device
+              in an on-device database. We do not collect, transmit, sell, or share this financial data with Orbotzz or
+              any third party.
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>2. Backups, Exports, and Sharing</h2>
+            <h2>2. Optional Permissions &amp; On-Device Features</h2>
+
+            <h3>A. Transaction Auto-Detect (Android Notification Access)</h3>
+            <p>QuickTally includes an optional Transaction Auto-Detect feature that is off by default.</p>
             <ul>
               <li>
-                <strong>Manual Backups &amp; CSV Exports:</strong> When you create a <code>.qtbk</code> backup file,
-                export a CSV spreadsheet, or share a QuickRecap image card, those files are generated locally on your
-                device and saved or shared <strong>only</strong> when and where you explicitly choose using Android's
-                system file picker or share sheet.
+                <strong>What is read:</strong> If you explicitly opt in and grant Android Notification Access,
+                QuickTally reads notification titles and text strictly from the specific banking or wallet apps you
+                select (Google Wallet is pre-selected by default; additional banking or wallet apps may be selected by
+                QuickTally Pro users). Notifications from all other apps, group summaries, OTP/2FA codes, and
+                promotional alerts are ignored.
               </li>
               <li>
-                <strong>Android System Backup:</strong> Depending on your device settings, Android's standard OS
-                backup/device-transfer system (<code>allowBackup</code>) may include local app data under your personal
-                Google account settings. You can manage this in your device's system backup settings.
+                <strong>Why it is read:</strong> To extract the transaction amount, currency, merchant/sender name, and
+                direction (expense or income) locally on your device so QuickTally can post an actionable notification
+                letting you Save, Edit, or Dismiss the transaction.
+              </li>
+              <li>
+                <strong>Installed Apps Picker:</strong> To let you choose which apps to monitor, QuickTally queries
+                user-facing launchable apps on your device strictly in memory while the picker is open. QuickTally never
+                persists your full installed-app list and only stores the package names you actively choose to monitor
+                in local app preferences.
+              </li>
+              <li>
+                <strong>100% On-Device Processing:</strong> All notification text parsing (both rule-based and optional
+                on-device AI fallback via Android’s local Gemini Nano when already available on your device) runs
+                entirely on your device. Notification contents are never uploaded, shared, or logged externally.
+              </li>
+              <li>
+                <strong>Revoking Access:</strong> You can turn off Transaction Auto-Detect in QuickTally Settings or
+                revoke Notification Access at any time in your Android system settings.
               </li>
             </ul>
-          </div>
 
-          <div class="policy-block">
-            <h2>3. Receipt Scanning &amp; Photo Selection</h2>
-            <ul>
-              <li>
-                <strong>On-Device Scanning &amp; OCR:</strong> QuickTally uses Google Play Services / ML Kit Document
-                Scanner and Text Recognition to read totals, dates, and text from receipt images locally on your device.
-              </li>
-              <li>
-                <strong>No Broad Storage Access:</strong> When you upload an existing receipt photo, QuickTally uses
-                Android's standard system media/document picker rather than requesting broad storage access.
-              </li>
-              <li>
-                <strong>Google Play Services Components:</strong> While QuickTally itself does not send your financial
-                records to developer servers, Google Play Services / ML Kit may use <code>INTERNET</code> and
-                <code>ACCESS_NETWORK_STATE</code> permissions as managed by Android and Google Play Services to install
-                or maintain on-device ML components. Please review <a href="https://policies.google.com/privacy"
-                  target="_blank" rel="noopener noreferrer" class="inline-link">Google's Privacy Policy</a> for details
-                on Google Play Services.
-              </li>
-            </ul>
-          </div>
-
-          <div class="policy-block">
-            <h2>4. Notifications</h2>
+            <h3>B. App Lock (Biometrics &amp; PIN)</h3>
             <p>
-              If you enable daily logging reminders or bill due-date reminders, QuickTally requests the
-              <code>POST_NOTIFICATIONS</code> permission strictly to schedule and display local notifications on your
-              device.
+              If you enable App Lock, QuickTally uses Android’s system <code>BiometricPrompt</code> API for fingerprint
+              or face unlock alongside a local QuickTally PIN. QuickTally never accesses or stores raw biometric
+              templates—authentication is handled by the Android OS. Your QuickTally PIN is stored locally only as a
+              salted cryptographic hash, and when App Lock is active, QuickTally restricts app screen previews in Recent
+              Apps.
+            </p>
+
+            <h3>C. Receipt Scanning &amp; On-Device AI Assistant</h3>
+            <p>
+              When you scan or import a receipt photo (via the system document scanner or zero-permission Android Photo
+              Picker) or ask questions in the on-device Finance Assistant, text recognition (ML Kit OCR) and optional
+              on-device AI summarization (Gemini Nano, when supported and available on your device) execute locally on
+              your phone. Receipt images are not uploaded to our servers.
+            </p>
+
+            <h3>D. Notifications &amp; Reminders</h3>
+            <p>
+              If you enable Daily Reminders, Plans Due Reminders, or Transaction Auto-Detect on Android 13+, QuickTally
+              requests the <code>POST_NOTIFICATIONS</code> permission solely to display local reminders and
+              detected-transaction prompts generated on your device.
+            </p>
+
+            <h3>E. Encrypted Backups, Auto-Backup &amp; CSV Import/Export</h3>
+            <p>
+              When you create an encrypted backup, configure scheduled Auto-Backup, or import/export CSV files,
+              QuickTally accesses only the specific files or folders you explicitly select through Android’s Storage
+              Access Framework (SAF). Backups are encrypted locally using your chosen passphrase; for scheduled
+              Auto-Backup, your passphrase is encrypted locally via the Android Keystore. We never have access to your
+              backup files or passphrases.
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>5. Purchases &amp; Subscriptions (Google Play Billing)</h2>
+            <h2>3. Purchases &amp; Google Play Billing</h2>
             <p>
-              If optional paid upgrades or subscriptions (such as <strong>QuickTally Pro</strong>) are offered in the
-              App, all payments, free trials, renewals, and restorations are processed directly by <strong>Google
-                Play</strong>. We do not collect, process, or store your credit card numbers or billing credentials.
-              Google Play shares only non-sensitive purchase entitlement/verification tokens needed to unlock Pro
-              features on your device.
+              QuickTally offers optional <strong>QuickTally Pro</strong> upgrades (Annual Subscription and Lifetime
+              Unlock) processed exclusively through <strong>Google Play Billing</strong>. Payment details, billing
+              information, and subscription management are handled by Google LLC under <a
+                href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                class="inline-link">Google’s Privacy Policy</a>. QuickTally receives only purchase entitlement status
+              from Google Play Services to unlock Pro features.
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>6. Third-Party Advertising &amp; Analytics</h2>
+            <h2>4. Support Communications</h2>
             <p>
-              QuickTally does <strong>not</strong> display third-party ads and does <strong>not</strong> include
-              third-party advertising trackers or ad SDKs.
+              If you choose to contact us via email (<a href="mailto:orbotzzsupport@gmail.com"
+                class="inline-link">orbotzzsupport@gmail.com</a>) using the in-app Contact Us sheet, your device’s email
+              app sends your message directly to us. If you leave “Include device diagnostics” checked, basic
+              non-financial metadata (app version, Android version, device model, and selected app language) is appended
+              to help troubleshoot issues. We use your email solely to respond to your support request.
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>7. Data Deletion &amp; Retention</h2>
-            <p>You have full control over your data:</p>
-            <ul>
-              <li>Edit or delete individual transactions, categories, backups, or Plans items anytime inside the App.
-              </li>
-              <li>Use <strong>Settings → Clear All Data</strong> to erase local ledger records.</li>
-              <li>Uninstall the App to remove local app storage from your device (external <code>.qtbk</code> or CSV
-                files you previously saved to device folders or cloud drives remain wherever you stored them).</li>
-            </ul>
-          </div>
-
-          <div class="policy-block">
-            <h2>8. Children's Privacy</h2>
+            <h2>5. Data Retention &amp; Deletion</h2>
             <p>
-              QuickTally is a general personal finance utility and is not directed to children under the age of 13 (or
-              the applicable minimum age in your jurisdiction). We do not knowingly collect personal information from
-              children.
+              Because your financial data is stored solely on your device, you control retention and deletion at all
+              times. You can delete individual transactions, clear Ledger or Plans data in Settings, delete local vault
+              backups, or uninstall QuickTally to remove all app-private data. (Backups or CSVs exported to user-chosen
+              external folders must be deleted manually from those folders.)
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>9. Changes to This Privacy Policy</h2>
+            <h2>6. Children’s Privacy</h2>
             <p>
-              We may update this Privacy Policy as QuickTally adds new features (such as optional upgrades). Any changes
-              will be posted on this page with an updated effective date.
+              QuickTally is a personal finance utility not directed to children under 13 (or the minimum age required in
+              your country). We do not knowingly collect personal information from children.
             </p>
           </div>
 
           <div class="policy-block">
-            <h2>10. Contact Us</h2>
+            <h2>7. Changes to This Policy</h2>
             <p>
-              If you have questions about this Privacy Policy, contact us at:<br />
-              <strong>orbotzzsupport@gmail.com</strong>
+              We may update this Privacy Policy as QuickTally adds new features or as legal requirements evolve. Changes
+              will be posted on this page with an updated Effective Date.
+            </p>
+          </div>
+
+          <div class="policy-block">
+            <h2>8. Contact Us</h2>
+            <p>
+              If you have questions about this Privacy Policy, contact us at <a href="mailto:orbotzzsupport@gmail.com"
+                class="inline-link">orbotzzsupport@gmail.com</a>.
             </p>
           </div>
         </article>
