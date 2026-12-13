@@ -11,31 +11,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f9fd;
+      --bg: #f6f7f5;
       --surface: #ffffff;
-      --surface-soft: #edf3fa;
-      --surface-tint: #e2ecf8;
-      --ink: #0f172a;
+      --surface-soft: #eef2f0;
+      --surface-tint: #e6f3ed;
+      --ink: #0d1b3e;
       --ink-secondary: #334155;
-      --ink-muted: #5b6b82;
-      --border: #dce5f0;
-      --primary: #1a65c2;
-      --primary-dark: #134e99;
-      --primary-soft: rgba(26, 101, 194, 0.1);
-      --green: #1e8e4e;
-      --green-soft: rgba(30, 142, 78, 0.11);
-      --navy-bg: #0f1d36;
-      --navy-card: #16294a;
-      --navy-border: rgba(148, 163, 184, 0.2);
-      --radius-sm: 12px;
-      --radius-md: 20px;
-      --radius-lg: 28px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 14px 36px -12px rgba(15, 23, 42, 0.12);
-      --shadow-phone: 0 24px 54px -14px rgba(15, 23, 42, 0.28), 0 6px 16px rgba(15, 23, 42, 0.1);
+      --ink-muted: #5a6679;
+      --border: #dfe5e8;
+      --primary: #0d8a5e;
+      --primary-dark: #096c49;
+      --primary-soft: rgba(13, 138, 94, 0.1);
+      --green: #0d8a5e;
+      --green-soft: rgba(13, 138, 94, 0.11);
+      --accent-coral: #e8563a;
+      --accent-coral-soft: rgba(232, 86, 58, 0.11);
+      --navy-bg: #0d1b3e;
+      --navy-card: #152754;
+      --navy-border: rgba(255, 255, 255, 0.14);
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(13, 27, 62, 0.06);
+      --shadow-md: 0 10px 24px -10px rgba(13, 27, 62, 0.14);
+      --shadow-phone: 0 22px 44px -16px rgba(13, 27, 62, 0.28), 0 4px 12px rgba(13, 27, 62, 0.08);
     }
 
     *,
@@ -50,11 +56,30 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .brand,
+    .btn {
+      font-family: var(--font-display);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
 
     img {
@@ -75,13 +100,13 @@
       padding: 0 20px;
     }
 
-    /* Sticky Header */
+    /* Sticky Header & Mobile Drawer */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(246, 249, 253, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -89,8 +114,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
+      gap: 14px;
+      min-height: 66px;
     }
 
     .brand {
@@ -99,21 +124,21 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.125rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ink);
       flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #0f1d36;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--navy-bg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(13, 27, 62, 0.14);
       flex-shrink: 0;
     }
 
@@ -124,17 +149,139 @@
       display: block;
     }
 
+    .site-header .container {
+      max-width: 1220px;
+    }
+
     .nav-links {
       display: none;
       align-items: center;
-      gap: 28px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      gap: 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--ink-secondary);
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-select-wrap:hover,
+    .lang-select-wrap:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .lang-select-wrap svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding-inline-end: 4px;
+      outline: none;
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-soft);
+      border-color: #c5d0d6;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 20px 20px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: grid;
+      gap: 4px;
+    }
+
+    .mobile-drawer-links a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-drawer-links a:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .mobile-drawer-legal {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-inline: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .mobile-drawer-cta {
+      margin-top: 14px;
+      width: 100%;
     }
 
     .btn {
@@ -142,11 +289,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       padding: 11px 20px;
-      border-radius: 12px;
-      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      border-radius: var(--radius-sm);
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -158,7 +305,6 @@
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 6px 18px -6px rgba(26, 101, 194, 0.55);
     }
 
     .btn-primary:hover {
@@ -169,34 +315,31 @@
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-secondary:hover {
-      border-color: #b7c8dd;
-      background: #fafcff;
+      border-color: #bfc9d1;
+      background: var(--surface-soft);
     }
 
     .btn-sm {
-      padding: 9px 16px;
-      font-size: 0.85rem;
-      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      height: 38px;
     }
 
     /* Hero Section */
     .hero {
-      padding: 56px 0 72px;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(26, 101, 194, 0.1) 0%, transparent 42%),
-        radial-gradient(circle at 88% 24%, rgba(30, 142, 78, 0.08) 0%, transparent 38%),
-        var(--bg);
+      padding: 48px 0 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 44px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -204,59 +347,53 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--surface-tint);
       color: var(--primary-dark);
-      font-size: 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      border: 1px solid rgba(26, 101, 194, 0.18);
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--green);
+      border: 1px solid rgba(13, 138, 94, 0.22);
     }
 
     .hero h1 {
-      margin: 18px 0 0;
-      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      margin: 16px 0 0;
+      font-size: clamp(2.05rem, 4.4vw, 3.3rem);
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.09;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
     .hero-tagline {
-      margin: 16px 0 0;
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--primary);
+      margin: 14px 0 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
     .hero-desc {
-      margin: 12px 0 0;
-      font-size: 1.02rem;
+      margin: 10px 0 0;
+      font-size: 1rem;
       color: var(--ink-secondary);
       max-width: 540px;
     }
 
     .hero-actions {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-pills {
-      margin-top: 28px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 16px;
       font-size: 0.84rem;
       font-weight: 500;
       color: var(--ink-muted);
@@ -269,8 +406,44 @@
     }
 
     .hero-pill-item svg {
-      color: var(--green);
+      color: var(--primary);
       flex-shrink: 0;
+    }
+
+    /* Trust & Utility Spec Bar */
+    .trust-bar {
+      background: var(--navy-bg);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .trust-item {
+      background: var(--navy-bg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .trust-value {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #4be09a;
+      letter-spacing: -0.01em;
+    }
+
+    .trust-label {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.35;
     }
 
     /* Hero Phone Visual */
@@ -454,7 +627,8 @@
       justify-content: center;
       align-items: center;
       gap: 16px;
-      background: linear-gradient(145deg, #edf4fc 0%, #dce9f9 100%);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 24px 18px 0;
       overflow: hidden;
@@ -562,20 +736,21 @@
     .screen-card {
       flex: 0 0 228px;
       scroll-snap-align: start;
-      background: linear-gradient(160deg, #eff5fc 0%, #dce9f9 100%);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: var(--radius-lg);
       padding: 16px 14px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .screen-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
+      border-color: #c5d1d8;
     }
 
     .screen-card-label {
@@ -799,17 +974,17 @@
 
     /* Final Download CTA */
     .cta-box {
-      background: linear-gradient(135deg, #1a65c2 0%, #124a91 100%);
+      background: var(--navy-bg);
       color: #ffffff;
       border-radius: var(--radius-lg);
       padding: 44px 28px;
       text-align: center;
-      box-shadow: 0 22px 48px -18px rgba(18, 74, 145, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .cta-box h2 {
       margin: 0;
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.025em;
     }
@@ -818,7 +993,7 @@
       margin: 12px auto 0;
       max-width: 560px;
       font-size: 0.98rem;
-      color: #dbeafe;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .cta-actions {
@@ -831,22 +1006,21 @@
 
     .btn-white {
       background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      color: var(--ink);
     }
 
     .btn-white:hover {
-      background: #f1f5f9;
+      background: #eef2f0;
     }
 
     .btn-outline-light {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* Footer */
@@ -1049,9 +1223,9 @@
 
     .tablet-card {
       margin: 0;
-      background: linear-gradient(160deg, #eff5fc 0%, #dce9f9 100%);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: var(--radius-lg);
       padding: 16px 16px 18px;
       display: flex;
       flex-direction: column;
@@ -1061,9 +1235,9 @@
     }
 
     .tablet-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #b7c8dd;
+      border-color: #c5d1d8;
     }
 
     .tablet-card:focus-visible {
@@ -1137,8 +1311,8 @@
     }
 
     .tier-card.pro {
-      background: linear-gradient(155deg, #f3f8ff 0%, #e7f1fd 100%);
-      border-color: rgba(26, 101, 194, 0.3);
+      background: var(--surface-tint);
+      border-color: rgba(13, 138, 94, 0.28);
     }
 
     .tier-header {
@@ -1160,18 +1334,95 @@
       display: inline-flex;
       align-items: center;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: var(--green-soft);
-      color: var(--green);
+      background: var(--surface-soft);
+      color: var(--ink);
     }
 
     .tier-card.pro .tier-badge {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Travel Tracker Mode Featured Banner */
+    .travel-feature-banner {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-coral);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .travel-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .new-feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(232, 86, 58, 0.22);
+    }
+
+    .travel-feature-banner h3 {
+      margin: 12px 0 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .travel-feature-banner > p {
+      margin: 10px 0 0;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 720px;
+    }
+
+    .travel-check-grid {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 24px;
+    }
+
+    .travel-check-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .travel-feature-banner {
+        padding: 34px 36px;
+      }
+
+      .travel-check-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .tier-card p {
@@ -1234,23 +1485,23 @@
     }
 
     .compare-table .col-qt {
-      background: rgba(26, 101, 194, 0.06);
+      background: rgba(13, 138, 94, 0.06);
       color: var(--ink);
       font-weight: 600;
-      border-left: 1px solid rgba(26, 101, 194, 0.16);
-      border-right: 1px solid rgba(26, 101, 194, 0.16);
+      border-left: 1px solid rgba(13, 138, 94, 0.18);
+      border-right: 1px solid rgba(13, 138, 94, 0.18);
     }
 
     .compare-table thead .col-qt {
-      background: rgba(26, 101, 194, 0.13);
-      color: var(--primary-dark);
+      background: var(--navy-bg);
+      color: #ffffff;
     }
 
     .compare-badge {
       display: inline-block;
-      margin-left: 6px;
+      margin-inline-start: 6px;
       padding: 2px 7px;
-      border-radius: 999px;
+      border-radius: 5px;
       font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -1366,10 +1617,20 @@
       }
     }
 
-    /* Responsive Breakpoints */
+    /* Responsive Breakpoints & RTL Support */
+    [dir="rtl"] .hero-phone-secondary {
+      margin-left: 0;
+      margin-right: -46px;
+      transform: rotate(-4deg);
+    }
+
+    [dir="rtl"] .compare-table {
+      text-align: right;
+    }
+
     @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
 
       .hero-grid {
@@ -1388,6 +1649,21 @@
       }
     }
 
+    @media (min-width: 1100px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .header-cta {
+        display: inline-flex;
+      }
+
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
     @media (max-width: 480px) {
       .hero-phone-main {
         width: 205px;
@@ -1396,6 +1672,11 @@
       .hero-phone-secondary {
         width: 160px;
         margin-left: -38px;
+      }
+
+      [dir="rtl"] .hero-phone-secondary {
+        margin-left: 0;
+        margin-right: -38px;
       }
 
       .spotlight-phone {
@@ -1422,16 +1703,68 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#screens">Screenshots</a>
-        <a href="#compare">Compare</a>
-        <a href="#themes">Themes</a>
-        <a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screenshots</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#themes" data-i18n="nav.themes">Themes</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="nav.terms">Terms of Service</a>
       </nav>
 
-      <a href="#download" class="btn btn-primary btn-sm">Get on Android</a>
+      <div class="header-actions">
+        <div class="lang-select-wrap">
+          <svg class="lang-select-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Select website language">
+            <option value="en">English</option>
+            <option value="fil">Filipino</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">简体中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+          </select>
+          <svg class="lang-select-chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 8 10 12 14 8" />
+          </svg>
+        </div>
+
+        <a href="#download" class="btn btn-primary btn-sm header-cta" data-i18n="nav.getAndroid">Get on Android</a>
+
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-links">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screenshots</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#themes" data-i18n="nav.themes">Themes</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="mobile-drawer-legal">
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="nav.terms">Terms of Service</a>
+      </div>
+      <a href="#download" class="btn btn-primary mobile-drawer-cta" data-i18n="nav.getAndroid">Get on Android</a>
     </div>
   </header>
 
@@ -1440,15 +1773,15 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            100% Offline · No Account · Phone &amp; Tablet
+          <span class="eyebrow" data-i18n="hero.badge">
+            100% Offline · No Account · Android
           </span>
-          <h1>Track every expense and income in seconds.</h1>
-          <p class="hero-tagline">Private offline expense tracker, budget planner, bills &amp; auto-detect alerts.</p>
-          <p class="hero-desc">
-            QuickTally is an on-device Material 3 finance tracker built for fast one-handed phone use and productive
-            tablet layouts. No accounts, no cloud servers, and no ads—your data stays strictly on your device.
+          <h1 data-i18n="hero.title">Track every expense and income in seconds.</h1>
+          <p class="hero-tagline" data-i18n="hero.tagline">Fast offline expense tracker, budget planner, bills &amp; auto-detect alerts.</p>
+          <p class="hero-desc" data-i18n="hero.desc">
+            QuickTally is an on-device Material 3 finance app designed for fast one-handed phone entry and productive
+            tablet layouts. Works with zero internet, zero signups, and zero ads—your money records stay strictly on
+            your device.
           </p>
 
           <div class="hero-actions">
@@ -1461,9 +1794,9 @@
                 <path d="M16.2 15.7l-2.9-2.9-8.7 9.1c.3.1.7.1 1.2-.2l10.4-6z" fill="currentColor" fill-opacity="0.72" />
                 <path d="M20.4 10.9l-3.4-2-3 3.1 3 3.1 3.4-2c.8-.5.8-1.7 0-2.2z" fill="currentColor" />
               </svg>
-              <span>Download on Google Play (Closed Testing)</span>
+              <span data-i18n="hero.ctaPlay">Download on Google Play (Closed Testing)</span>
             </a>
-            <a href="#screens" class="btn btn-secondary">View App Screens</a>
+            <a href="#screens" class="btn btn-secondary" data-i18n="hero.ctaScreens">View App Screens</a>
           </div>
 
           <div class="hero-pills">
@@ -1473,7 +1806,7 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              Transaction Auto-Detect
+              <span data-i18n="hero.pill1">Works 100% Offline</span>
             </span>
             <span class="hero-pill-item">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -1481,7 +1814,7 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              App Lock &amp; Privacy Shield
+              <span data-i18n="hero.pill2">Transaction Auto-Detect</span>
             </span>
             <span class="hero-pill-item">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -1489,7 +1822,7 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              Phone &amp; Tablet Layouts
+              <span data-i18n="hero.pill3">App Lock &amp; Privacy Shield</span>
             </span>
             <span class="hero-pill-item">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -1497,7 +1830,15 @@
                   d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
                   clip-rule="evenodd" />
               </svg>
-              10 Languages &amp; RTL
+              <span data-i18n="hero.pill4">Travel Tracker (40 Currencies)</span>
+            </span>
+            <span class="hero-pill-item">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42.004L3.29 9.158a1 1 0 0 1 1.414-1.414l4.09 4.09 6.496-6.538a1 1 0 0 1 1.414-.006z"
+                  clip-rule="evenodd" />
+              </svg>
+              <span data-i18n="hero.pill5">10 Languages &amp; RTL</span>
             </span>
           </div>
         </div>
@@ -1525,24 +1866,86 @@
       </div>
     </section>
 
+    <!-- Grounded Trust Bar -->
+    <section class="trust-bar" aria-label="Key privacy and utility guarantees">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="trust.t1Value">100% On-Device</strong>
+              <span data-i18n="trust.t1Label">No cloud servers, accounts, or ad trackers</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="trust.t2Value">Zero Bank Logins</strong>
+              <span data-i18n="trust.t2Label">Opt-in local alerts—never asks for passwords</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="trust.t3Value">AES-256 Vault</strong>
+              <span data-i18n="trust.t3Label">Free automatic encrypted local backups</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="trust.t4Value">10 Languages · 40 Currencies</strong>
+              <span data-i18n="trust.t4Label">Built for daily budgets &amp; foreign trips</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- App Screenshots Showcase -->
     <section id="screens" class="section section-surface">
       <div class="container">
         <div class="section-head centered">
-          <div class="section-kicker">Inside QuickTally</div>
-          <h2 class="section-title">Designed for comfortable one-handed control—and productive large screens.</h2>
-          <p class="section-sub">
-            Every screen keeps your thumb-zone controls within easy reach on phones, and expands into adaptive 2-column
-            layouts with Docked Quick Entry and a Navigation Rail on tablets and foldables. Tap any screenshot to view
-            full screen.
+          <div class="section-kicker" data-i18n="screens.kicker">Inside QuickTally</div>
+          <h2 class="section-title" data-i18n="screens.title">Built for comfortable one-handed control—and wide tablet screens.</h2>
+          <p class="section-sub" data-i18n="screens.sub">
+            Every control stays within easy thumb reach on phones, and expands into adaptive 2-column layouts with
+            Docked Quick Entry and a Navigation Rail on tablets and foldables. Tap any screenshot to view full screen.
           </p>
         </div>
 
         <div class="screens-track" aria-label="QuickTally app screenshots">
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Daily Ledger</div>
-              <figcaption class="screen-card-title">Instant monthly balance</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c1Label">Daily Ledger</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c1Title">Instant monthly balance</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1555,8 +1958,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Quick Entry</div>
-              <figcaption class="screen-card-title">Thumb-zone numpad</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c2Label">Quick Entry</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c2Title">Thumb-zone numpad</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1569,8 +1972,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Home Widgets</div>
-              <figcaption class="screen-card-title">1-tap home screen logging</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c3Label">Home Widgets</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c3Title">1-tap home screen logging</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap dark">
@@ -1583,8 +1986,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Plans &amp; Bills</div>
-              <figcaption class="screen-card-title">Recurring bills &amp; goals</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c4Label">Plans &amp; Bills</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c4Title">Recurring bills &amp; goals</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1597,8 +2000,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Analytics</div>
-              <figcaption class="screen-card-title">Category &amp; cycle insights</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c5Label">Analytics</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c5Title">Category &amp; cycle insights</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1611,8 +2014,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Ask QuickTally</div>
-              <figcaption class="screen-card-title">Full AI chat &amp; smart insights</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c6Label">Ask QuickTally</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c6Title">Full AI chat &amp; smart insights</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap dark">
@@ -1625,8 +2028,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">QuickRecap</div>
-              <figcaption class="screen-card-title">Shareable summary cards</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c7Label">QuickRecap</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c7Title">Shareable summary cards</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1639,8 +2042,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Filter &amp; Sort</div>
-              <figcaption class="screen-card-title">Find any entry fast</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c8Label">Filter &amp; Sort</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c8Title">Find any entry fast</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1653,8 +2056,8 @@
 
           <figure class="screen-card" style="margin:0;">
             <div>
-              <div class="screen-card-label">Data &amp; Backup</div>
-              <figcaption class="screen-card-title">CSV, Excel &amp; .qtbackup</figcaption>
+              <div class="screen-card-label" data-i18n="screens.c9Label">Data &amp; Backup</div>
+              <figcaption class="screen-card-title" data-i18n="screens.c9Title">CSV, Excel &amp; .qtbackup</figcaption>
             </div>
             <div class="screen-card-frame">
               <div class="screen-card-img-wrap">
@@ -1670,9 +2073,9 @@
         <div class="tablet-showcase">
           <div class="tablet-showcase-head">
             <div>
-              <div class="section-kicker">Tablet, Foldable &amp; Landscape UI</div>
-              <h3>Adaptive large-screen layouts built for productivity.</h3>
-              <p>
+              <div class="section-kicker" data-i18n="tablet.kicker">Tablet, Foldable &amp; Landscape UI</div>
+              <h3 data-i18n="tablet.title">Adaptive large-screen layouts built for productivity.</h3>
+              <p data-i18n="tablet.sub">
                 Docked Quick Entry with keyboard support, 2-column splits, and a handedness-aware Navigation Rail make
                 reviewing budgets, plans, and multi-year analytics effortless on tablets.
               </p>
@@ -1688,9 +2091,9 @@
                 </div>
               </div>
               <div class="tablet-card-meta">
-                <div class="tablet-card-label">Tablet · Main Ledger</div>
-                <figcaption class="tablet-card-title">2-column Ledger &amp; Docked Quick Entry</figcaption>
-                <p class="tablet-card-desc">Log expenses with the docked calculator pad alongside your live balance,
+                <div class="tablet-card-label" data-i18n="tablet.t1Label">Tablet · Main Ledger</div>
+                <figcaption class="tablet-card-title" data-i18n="tablet.t1Title">2-column Ledger &amp; Docked Quick Entry</figcaption>
+                <p class="tablet-card-desc" data-i18n="tablet.t1Desc">Log expenses with the docked calculator pad alongside your live balance,
                   filters, and Navigation Rail.</p>
               </div>
             </figure>
@@ -1704,9 +2107,9 @@
                 </div>
               </div>
               <div class="tablet-card-meta">
-                <div class="tablet-card-label">Tablet · Plans &amp; Bills</div>
-                <figcaption class="tablet-card-title">Bills, Goals, Cards, Loans &amp; IOUs</figcaption>
-                <p class="tablet-card-desc">Track recurring schedules, due-soon banners, card utilization, and balance
+                <div class="tablet-card-label" data-i18n="tablet.t2Label">Tablet · Plans &amp; Bills</div>
+                <figcaption class="tablet-card-title" data-i18n="tablet.t2Title">Bills, Goals, Cards, Loans &amp; IOUs</figcaption>
+                <p class="tablet-card-desc" data-i18n="tablet.t2Desc">Track recurring schedules, due-soon banners, card utilization, and balance
                   calculators in one wide view.</p>
               </div>
             </figure>
@@ -1719,9 +2122,9 @@
                 </div>
               </div>
               <div class="tablet-card-meta">
-                <div class="tablet-card-label">Tablet · Analytics</div>
-                <figcaption class="tablet-card-title">Interactive Charts &amp; Drill-Down</figcaption>
-                <p class="tablet-card-desc">Explore doughnut &amp; trend charts and tap any category to inspect its
+                <div class="tablet-card-label" data-i18n="tablet.t3Label">Tablet · Analytics</div>
+                <figcaption class="tablet-card-title" data-i18n="tablet.t3Title">Interactive Charts &amp; Drill-Down</figcaption>
+                <p class="tablet-card-desc" data-i18n="tablet.t3Desc">Explore doughnut &amp; trend charts and tap any category to inspect its
                   transactions.</p>
               </div>
             </figure>
@@ -1734,9 +2137,9 @@
                 </div>
               </div>
               <div class="tablet-card-meta">
-                <div class="tablet-card-label">Tablet · QuickRecap</div>
-                <figcaption class="tablet-card-title">Monthly &amp; Yearly Stories</figcaption>
-                <p class="tablet-card-desc">Review top categories, peak spending days, savings rate, and shareable
+                <div class="tablet-card-label" data-i18n="tablet.t4Label">Tablet · QuickRecap</div>
+                <figcaption class="tablet-card-title" data-i18n="tablet.t4Title">Monthly &amp; Yearly Stories</figcaption>
+                <p class="tablet-card-desc" data-i18n="tablet.t4Desc">Review top categories, peak spending days, savings rate, and shareable
                   recap cards.</p>
               </div>
             </figure>
@@ -1750,9 +2153,9 @@
                 </div>
               </div>
               <div class="tablet-card-meta">
-                <div class="tablet-card-label">Tablet · Settings &amp; Vault</div>
-                <figcaption class="tablet-card-title">Security, Auto-Backup &amp; Themes</figcaption>
-                <p class="tablet-card-desc">Configure App Lock, Transaction Auto-Detect, AES-256 auto-backups, and 10
+                <div class="tablet-card-label" data-i18n="tablet.t5Label">Tablet · Settings &amp; Vault</div>
+                <figcaption class="tablet-card-title" data-i18n="tablet.t5Title">Security, Auto-Backup &amp; Themes</figcaption>
+                <p class="tablet-card-desc" data-i18n="tablet.t5Desc">Configure App Lock, Transaction Auto-Detect, AES-256 auto-backups, and 10
                   offline languages.</p>
               </div>
             </figure>
@@ -1765,9 +2168,9 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Key Features</div>
-          <h2 class="section-title">Everything you need to stay on top of daily spending.</h2>
-          <p class="section-sub">Fast logging, on-device auto-detect alerts, App Lock, multi-page receipt OCR, bill
+          <div class="section-kicker" data-i18n="features.kicker">Key Features</div>
+          <h2 class="section-title" data-i18n="features.title">Everything you need to stay on top of daily spending.</h2>
+          <p class="section-sub" data-i18n="features.sub">Fast logging, on-device auto-detect alerts, App Lock, multi-page receipt OCR, bill
             planning, home widgets, and private analytics—built into one offline Material 3 app.</p>
         </div>
 
@@ -1775,26 +2178,26 @@
           <!-- Spotlight 1 -->
           <div class="spotlight-row">
             <div class="spotlight-copy">
-              <div class="section-kicker">Fast Logging, Auto-Detect &amp; Security</div>
-              <h3>Log in seconds, auto-detect wallet alerts, or scan receipts on-device.</h3>
-              <p>
+              <div class="section-kicker" data-i18n="sp1.kicker">Fast Logging, Auto-Detect &amp; Security</div>
+              <h3 data-i18n="sp1.title">Log in seconds, auto-detect wallet alerts, or scan receipts on-device.</h3>
+              <p data-i18n="sp1.desc">
                 Built for comfortable one-handed control with a thumb-zone calculator keypad, opt-in Transaction
                 Auto-Detect, and biometric App Lock with Recent Apps Privacy Shield.
               </p>
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span><strong>Transaction Auto-Detect:</strong> Opt-in on-device alerts for Google Wallet (Free) and
+                  <span data-i18n-html="sp1.b1"><strong>Transaction Auto-Detect:</strong> Opt-in on-device alerts for Google Wallet (Free) and
                     banking/wallet apps (Pro) with 1-tap Save, Edit, or Dismiss actions.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Thumb-zone Left/Right-Handed layout, built-in calculator keypad (+ − × ÷), haptics, and swipe
+                  <span data-i18n-html="sp1.b2">Thumb-zone Left/Right-Handed layout, built-in calculator keypad (+ − × ÷), haptics, and swipe
                     actions (edit, duplicate, undo).</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Multi-page Receipt Scanner &amp; photo OCR to pre-fill amount, date, and note locally, plus
+                  <span data-i18n-html="sp1.b3">Multi-page Receipt Scanner &amp; photo OCR to pre-fill amount, date, and note locally, plus
                     instant full-text search and deep filters.</span>
                 </li>
               </ul>
@@ -1820,27 +2223,27 @@
           <!-- Spotlight 2 -->
           <div class="spotlight-row reverse">
             <div class="spotlight-copy">
-              <div class="section-kicker">Plans, Budgets &amp; Home Widgets</div>
-              <h3>Stay ahead of bills, payday cycles, and log right from your home screen.</h3>
-              <p>
+              <div class="section-kicker" data-i18n="sp2.kicker">Plans, Budgets &amp; Home Widgets</div>
+              <h3 data-i18n="sp2.title">Stay ahead of bills, payday cycles, and log right from your home screen.</h3>
+              <p data-i18n="sp2.desc">
                 Organize recurring bills, income, installments, savings goals, credit cards, loans, and IOUs alongside
                 unified Monthly &amp; Category Budgets—with 1-tap widgets and reminders.
               </p>
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Weekly, Monthly, Bi-Monthly (2×/mo), Cycle-Synced, or Custom Weekday repeats like “Every 2nd
+                  <span data-i18n-html="sp2.b1">Weekly, Monthly, Bi-Monthly (2×/month), Cycle-Synced, or Custom Weekday repeats like “Every 2nd
                     Sunday” or “Last Friday” (Pro) with 1-tap logging or skip-cycle controls.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Savings Goals, Credit Card limits &amp; utilization, Loans, IOUs Lent balance calculator, and
+                  <span data-i18n-html="sp2.b2">Savings Goals, Credit Card limits &amp; utilization, Loans, IOUs Lent balance calculator, and
                     shareable Plan Cards (Playful, Casual, or Polite).</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Unified Monthly (payday 1–31) &amp; Bi-Monthly budgets with 80%/over-budget alerts, plus Quick
-                    Entry (2×1–4×1) and 4×2 Live Summary &amp; Plans widgets (Pro).</span>
+                  <span data-i18n-html="sp2.b3">Unified Monthly (Day 1–31) &amp; Bi-Monthly (2×/month, e.g., 15th &amp; 30th) payday budgets with
+                    80%/over-budget alerts, plus Quick Entry (2×1–4×1) and 4×2 Live Summary &amp; Plans widgets (Pro).</span>
                 </li>
               </ul>
             </div>
@@ -1865,9 +2268,9 @@
           <!-- Spotlight 3 -->
           <div class="spotlight-row">
             <div class="spotlight-copy">
-              <div class="section-kicker">Analytics, 3-Tier On-Device AI &amp; QuickRecap</div>
-              <h3>Understand multi-year trends without uploading a single byte.</h3>
-              <p>
+              <div class="section-kicker" data-i18n="sp3.kicker">Analytics, 3-Tier On-Device AI &amp; QuickRecap</div>
+              <h3 data-i18n="sp3.title">Understand multi-year trends without uploading a single byte.</h3>
+              <p data-i18n="sp3.desc">
                 Explore interactive doughnut and trend charts across Weekly, Monthly/Cycle, Yearly, Custom, and All
                 Time views, chat with your ledger locally via upgraded Ask QuickTally (100% Free), and replay
                 QuickRecap stories.
@@ -1875,19 +2278,19 @@
               <ul class="check-list">
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span><strong>Upgraded Ask QuickTally (100% Free):</strong> Open Full Chat with conversation history
+                  <span data-i18n-html="sp3.b1"><strong>Upgraded Ask QuickTally (100% Free):</strong> Open Full Chat with conversation history
                     &amp; smart coaching prompts (“habit to change”, “unusual expenses”, “10% savings plan”, and
                     more).</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span><strong>3-Tier On-Device AI:</strong> Gemini Nano on supported phones, Instant Smart Insights
+                  <span data-i18n-html="sp3.b2"><strong>3-Tier On-Device AI:</strong> Gemini Nano on supported phones, Instant Smart Insights
                     (0 MB) always active, plus optional Qwen3 0.6B offline model download with data/RAM
                     safeguards.</span>
                 </li>
                 <li>
                   <span class="check-icon" aria-hidden="true">✓</span>
-                  <span>Tap any category in Analytics to expand its transactions directly, and share Monthly &amp;
+                  <span data-i18n-html="sp3.b3">Tap any category in Analytics to expand its transactions directly, and share Monthly &amp;
                     Yearly QuickRecap stories.</span>
                 </li>
               </ul>
@@ -1911,6 +2314,46 @@
           </div>
         </div>
 
+        <!-- Travel Tracker Mode Featured Banner -->
+        <div class="travel-feature-banner">
+          <div class="travel-banner-top">
+            <span class="new-feature-badge" data-i18n="travel.badge">New Feature</span>
+            <span class="section-kicker" style="margin-bottom: 0;" data-i18n="travel.kicker">Travel Tracker Mode</span>
+          </div>
+          <h3 data-i18n="travel.title">Track foreign trips across 40 currencies—without skewing your monthly budget.</h3>
+          <p data-i18n="travel.desc">
+            Activate Travel Tracker Mode for vacations or business trips to auto-convert foreign expenses, track a
+            dedicated Trip Budget, and generate shareable Trip QuickRecaps when you return.
+          </p>
+          <ul class="travel-check-grid">
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span data-i18n-html="travel.b1">Auto-convert foreign spending across <strong>40 currencies</strong> with live rates, offline
+                caching &amp; manual override.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span data-i18n-html="travel.b2"><strong>Separate Trip Budget</strong> (home or travel currency) kept apart from your monthly
+                budget.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span data-i18n-html="travel.b3"><strong>Receipt Scanner &amp; Auto-Detect</strong> automatically link and convert trip
+                expenses.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span data-i18n-html="travel.b4">Create shareable <strong>Trip QuickRecaps</strong> when ending a trip &amp; browse full
+                <strong>Trip History</strong>.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span data-i18n-html="travel.b5">Filter <strong>Regular vs. Trip</strong> entries in Ledger and toggle <strong>Exclude
+                  Trips</strong> in Analytics.</span>
+            </li>
+          </ul>
+        </div>
+
         <!-- Compact Feature Highlights Grid -->
         <div class="feature-grid">
           <div class="feature-card">
@@ -1921,8 +2364,8 @@
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
             </div>
-            <h4>Transaction Auto-Detect</h4>
-            <p>Opt-in on-device alerts for Google Wallet (Free) and banking/wallet apps (Pro) with instant Save, Edit,
+            <h4 data-i18n="fc1.title">Transaction Auto-Detect</h4>
+            <p data-i18n="fc1.desc">Opt-in on-device alerts for Google Wallet (Free) and banking/wallet apps (Pro) with instant Save, Edit,
               or Dismiss actions—no bank logins needed.</p>
           </div>
 
@@ -1934,8 +2377,8 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </div>
-            <h4>App Lock &amp; Privacy Shield</h4>
-            <p>Fingerprint/Face Unlock, 4-digit PIN, configurable auto-lock timer (Immediately to 5 min), and Recent
+            <h4 data-i18n="fc2.title">App Lock &amp; Privacy Shield</h4>
+            <p data-i18n="fc2.desc">Fingerprint/Face Unlock, 4-digit PIN, configurable auto-lock timer (Immediately to 5 min), and Recent
               Apps Privacy Shield that hides previews and blocks screenshots.</p>
           </div>
 
@@ -1946,8 +2389,8 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <h4>Free AES-256 Auto-Backups</h4>
-            <p>Automatic Daily, Weekly, or Monthly encrypted <code>.qtbackup</code> backups to your chosen folder &amp;
+            <h4 data-i18n="fc3.title">Free AES-256 Auto-Backups</h4>
+            <p data-i18n-html="fc3.desc">Automatic Daily, Weekly, or Monthly encrypted <code>.qtbackup</code> backups to your chosen folder &amp;
               app vault, with passphrase-protected full restore.</p>
           </div>
 
@@ -1961,8 +2404,8 @@
                 <line x1="16" y1="17" x2="8" y2="17" />
               </svg>
             </div>
-            <h4>CSV, Excel (.xlsx) &amp; ODS Import</h4>
-            <p>Import spreadsheets with column mapping, duplicate checks, and an AI Conversion Helper (prompt + sample
+            <h4 data-i18n="fc4.title">CSV, Excel (.xlsx) &amp; ODS Import</h4>
+            <p data-i18n="fc4.desc">Import spreadsheets with column mapping, duplicate checks, and an AI Conversion Helper (prompt + sample
               CSV), plus Data Viewer and Ledger &amp; Plans CSV export.</p>
           </div>
 
@@ -1977,8 +2420,8 @@
                 <rect x="7" y="7" width="10" height="10" rx="2" />
               </svg>
             </div>
-            <h4>3-Tier On-Device AI &amp; OCR</h4>
-            <p>100% free Ask QuickTally Full Chat with coaching prompts &amp; history—powered by Gemini Nano, 0 MB
+            <h4 data-i18n="fc5.title">3-Tier On-Device AI &amp; OCR</h4>
+            <p data-i18n="fc5.desc">100% free Ask QuickTally Full Chat with coaching prompts &amp; history—powered by Gemini Nano, 0 MB
               Instant Smart Insights, or optional Qwen3 0.6B offline download (with data/RAM safeguards)—plus local
               multi-page ML Kit OCR.</p>
           </div>
@@ -1992,8 +2435,8 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
             </div>
-            <h4>Adaptive Tablet UI &amp; 10 Languages</h4>
-            <p>Docked Quick Entry, keyboard support, 2-column splits, handedness-aware Navigation Rail, and instant
+            <h4 data-i18n="fc6.title">Adaptive Tablet UI &amp; 10 Languages</h4>
+            <p data-i18n="fc6.desc">Docked Quick Entry, keyboard support, 2-column splits, handedness-aware Navigation Rail, and instant
               offline switching across 10 languages including Arabic RTL.</p>
           </div>
         </div>
@@ -2002,10 +2445,10 @@
         <div class="tier-grid">
           <div class="tier-card">
             <div class="tier-header">
-              <h4>Generous Free Core</h4>
-              <span class="tier-badge">Free Forever · No Ads</span>
+              <h4 data-i18n="tier.freeTitle">Generous Free Core</h4>
+              <span class="tier-badge" data-i18n="tier.freeBadge">Free Forever · No Ads</span>
             </div>
-            <p>
+            <p data-i18n="tier.freeDesc">
               Core tracking, Google Wallet auto-detect, App Lock &amp; Privacy Shield, multi-page OCR, analytics,
               upgraded Ask QuickTally Full Chat &amp; 3-Tier On-Device AI (Gemini Nano, 0 MB Instant Smart Insights,
               optional Qwen3 0.6B), encrypted &amp; automatic AES-256 backups, CSV/Excel/ODS import &amp; export, 10
@@ -2015,10 +2458,10 @@
 
           <div class="tier-card pro">
             <div class="tier-header">
-              <h4>QuickTally Pro (Optional)</h4>
-              <span class="tier-badge">Annual or Lifetime</span>
+              <h4 data-i18n="tier.proTitle">QuickTally Pro (Optional)</h4>
+              <span class="tier-badge" data-i18n="tier.proBadge">Annual or Lifetime</span>
             </div>
-            <p>
+            <p data-i18n="tier.proDesc">
               Upgrade anytime for extra bank/wallet auto-detect apps, 4×2 Live Summary &amp; Plans widgets, unlimited
               categories &amp; Plans, Auto-Log, custom weekday repeats, Pro themes (Dynamic, Ocean Navy,
               Colorblind-Safe), Grid views, custom default summaries, QuickRecap replays, and custom reminder text.
@@ -2032,9 +2475,9 @@
     <section id="compare" class="section section-surface">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Honest Comparison</div>
-          <h2 class="section-title">A different trade-off.</h2>
-          <p class="section-sub">
+          <div class="section-kicker" data-i18n="compare.kicker">Honest Comparison</div>
+          <h2 class="section-title" data-i18n="compare.title">A different trade-off.</h2>
+          <p class="section-sub" data-i18n="compare.sub">
             Cloud budgeting platforms optimize for linked bank credentials and multi-user web sync. QuickTally is built
             for people who want speed, on-device auto-detect &amp; OCR, and zero readable cloud ledgers—without
             mandatory subscriptions.
@@ -2045,8 +2488,8 @@
           <table class="compare-table" aria-label="Comparison between QuickTally and similar personal finance apps">
             <thead>
               <tr>
-                <th scope="col">Feature</th>
-                <th scope="col" class="col-qt">QuickTally <span class="compare-badge">Offline-First</span></th>
+                <th scope="col" data-i18n="compare.thFeature">Feature</th>
+                <th scope="col" class="col-qt">QuickTally <span class="compare-badge" data-i18n="compare.badge">Offline-First</span></th>
                 <th scope="col">Simply Finance</th>
                 <th scope="col">YNAB</th>
                 <th scope="col">Monarch</th>
@@ -2055,23 +2498,23 @@
             </thead>
             <tbody>
               <tr>
-                <td>App price</td>
-                <td class="col-qt">Free core; optional Pro (Annual or Lifetime)</td>
-                <td>Free <em>(planned one-time)</em></td>
-                <td>$109/year</td>
-                <td>$99.99/year</td>
-                <td>Subscription; check price</td>
+                <td data-i18n="compare.r1Label">App price</td>
+                <td class="col-qt" data-i18n="compare.r1Qt">Free core; optional Pro (Annual or Lifetime)</td>
+                <td data-i18n-html="compare.r1Sf">Free <em>(planned one-time)</em></td>
+                <td data-i18n="compare.r1Ynab">$109/year</td>
+                <td data-i18n="compare.r1Monarch">$99.99/year</td>
+                <td data-i18n="compare.r1Simplifi">Subscription; check price</td>
               </tr>
               <tr>
-                <td>Working model</td>
-                <td class="col-qt">100% On-device (Offline-first)</td>
-                <td>On-device + optional E2E sync</td>
-                <td>Cloud account</td>
-                <td>Cloud account</td>
-                <td>Quicken-hosted</td>
+                <td data-i18n="compare.r2Label">Working model</td>
+                <td class="col-qt" data-i18n="compare.r2Qt">100% On-device (Offline-first)</td>
+                <td data-i18n="compare.r2Sf">On-device + optional E2E sync</td>
+                <td data-i18n="compare.r2Cloud">Cloud account</td>
+                <td data-i18n="compare.r2Cloud">Cloud account</td>
+                <td data-i18n="compare.r2Simplifi">Quicken-hosted</td>
               </tr>
               <tr>
-                <td>No signup needed</td>
+                <td data-i18n="compare.r3Label">No signup needed</td>
                 <td class="col-qt"><span class="compare-check" aria-label="Yes">✓</span></td>
                 <td><span class="compare-check" aria-label="Yes">✓</span></td>
                 <td><span class="compare-cross" aria-label="No">✕</span></td>
@@ -2079,39 +2522,39 @@
                 <td><span class="compare-cross" aria-label="No">✕</span></td>
               </tr>
               <tr>
-                <td>Bank / wallet capture</td>
-                <td class="col-qt">On-device auto-detect &amp; OCR (no bank login)</td>
-                <td>Manual only (no OCR/auto-detect)</td>
-                <td>Bank login (optional)</td>
-                <td>Bank login (optional)</td>
-                <td>Bank login (optional)</td>
+                <td data-i18n="compare.r4Label">Bank / wallet capture</td>
+                <td class="col-qt" data-i18n="compare.r4Qt">On-device auto-detect &amp; OCR (no bank login)</td>
+                <td data-i18n="compare.r4Sf">Manual only (no OCR/auto-detect)</td>
+                <td data-i18n="compare.r4Bank">Bank login (optional)</td>
+                <td data-i18n="compare.r4Bank">Bank login (optional)</td>
+                <td data-i18n="compare.r4Bank">Bank login (optional)</td>
               </tr>
               <tr>
-                <td>Readable cloud ledger</td>
-                <td class="col-qt">None (your device only)</td>
-                <td>None (E2E encrypted sync)</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>Yes</td>
+                <td data-i18n="compare.r5Label">Readable cloud ledger</td>
+                <td class="col-qt" data-i18n="compare.r5Qt">None (your device only)</td>
+                <td data-i18n="compare.r5Sf">None (E2E encrypted sync)</td>
+                <td data-i18n="compare.yes">Yes</td>
+                <td data-i18n="compare.yes">Yes</td>
+                <td data-i18n="compare.yes">Yes</td>
               </tr>
               <tr>
-                <td>Backup &amp; portability</td>
-                <td class="col-qt">Free AES-256 auto-backup (<code>.qtbackup</code>), CSV / <code>.xlsx</code> / ODS</td>
-                <td>E2E sync / local export</td>
-                <td>Cloud sync + CSV</td>
-                <td>Cloud sync + CSV</td>
-                <td>Cloud sync + CSV</td>
+                <td data-i18n="compare.r6Label">Backup &amp; portability</td>
+                <td class="col-qt" data-i18n-html="compare.r6Qt">Free AES-256 auto-backup (<code>.qtbackup</code>), CSV / <code>.xlsx</code> / ODS</td>
+                <td data-i18n="compare.r6Sf">E2E sync / local export</td>
+                <td data-i18n="compare.r6Cloud">Cloud sync + CSV</td>
+                <td data-i18n="compare.r6Cloud">Cloud sync + CSV</td>
+                <td data-i18n="compare.r6Cloud">Cloud sync + CSV</td>
               </tr>
               <tr>
-                <td>Sync across devices</td>
-                <td class="col-qt">Manual / folder backup (<code>.qtbackup</code>)</td>
-                <td>Optional (iCloud / SimplySync)</td>
-                <td>Included</td>
-                <td>Included</td>
-                <td>Included</td>
+                <td data-i18n="compare.r7Label">Sync across devices</td>
+                <td class="col-qt" data-i18n-html="compare.r7Qt">Manual / folder backup (<code>.qtbackup</code>)</td>
+                <td data-i18n="compare.r7Sf">Optional (iCloud / SimplySync)</td>
+                <td data-i18n="compare.included">Included</td>
+                <td data-i18n="compare.included">Included</td>
+                <td data-i18n="compare.included">Included</td>
               </tr>
               <tr>
-                <td>Household collaboration</td>
+                <td data-i18n="compare.r8Label">Household collaboration</td>
                 <td class="col-qt"><span class="compare-cross" aria-label="No">✕</span></td>
                 <td><span class="compare-cross" aria-label="No">✕</span></td>
                 <td><span class="compare-check" aria-label="Yes">✓</span></td>
@@ -2121,7 +2564,7 @@
             </tbody>
           </table>
         </div>
-        <p class="compare-footnote">
+        <p class="compare-footnote" data-i18n="compare.footnote">
           Comparison reflects publicly available product details and published annual US pricing as of late 2026;
           competitor prices, plans, and features may vary by region or change over time. All trademarks belong to their
           respective owners.
@@ -2133,9 +2576,9 @@
     <section id="themes" class="section">
       <div class="container">
         <div class="section-head centered">
-          <div class="section-kicker">Personalized &amp; Multilingual</div>
-          <h2 class="section-title">Material 3 themes tailored to your eyes.</h2>
-          <p class="section-sub">Switch between four carefully crafted palettes, Light and Dark modes, custom font
+          <div class="section-kicker" data-i18n="themes.kicker">Personalized &amp; Multilingual</div>
+          <h2 class="section-title" data-i18n="themes.title">Material 3 themes tailored to your eyes.</h2>
+          <p class="section-sub" data-i18n="themes.sub">Switch between four carefully crafted palettes, Light and Dark modes, custom font
             scaling, and left- or right-handed layouts.</p>
         </div>
 
@@ -2147,8 +2590,8 @@
               <span style="background:#1e8e4e;"></span>
               <span style="background:#d93829;"></span>
             </div>
-            <h4>Classic Crisp</h4>
-            <p>Clean icy-blue surfaces with high-contrast ledger numerals and crisp semantic accents.</p>
+            <h4 data-i18n="themes.t1Title">Classic Crisp</h4>
+            <p data-i18n="themes.t1Desc">Clean icy-blue surfaces with high-contrast ledger numerals and crisp semantic accents.</p>
           </div>
 
           <div class="theme-swatch-card">
@@ -2158,8 +2601,8 @@
               <span style="background:#14b8a6;"></span>
               <span style="background:#064e3b;"></span>
             </div>
-            <h4>Dynamic</h4>
-            <p>Adapts seamlessly to your Android Material You wallpaper palette for a native system feel.</p>
+            <h4 data-i18n="themes.t2Title">Dynamic</h4>
+            <p data-i18n="themes.t2Desc">Adapts seamlessly to your Android Material You wallpaper palette for a native system feel.</p>
           </div>
 
           <div class="theme-swatch-card">
@@ -2169,8 +2612,8 @@
               <span style="background:#60a5fa;"></span>
               <span style="background:#34d399;"></span>
             </div>
-            <h4>Ocean Navy</h4>
-            <p>Deep maritime blues crafted for low-glare evening tracking and focused contrast.</p>
+            <h4 data-i18n="themes.t3Title">Ocean Navy</h4>
+            <p data-i18n="themes.t3Desc">Deep maritime blues crafted for low-glare evening tracking and focused contrast.</p>
           </div>
 
           <div class="theme-swatch-card">
@@ -2180,19 +2623,19 @@
               <span style="background:#e69f00;"></span>
               <span style="background:#334155;"></span>
             </div>
-            <h4>Colorblind-Safe</h4>
-            <p>Distinct, accessible color pairings paired with clear icons so income and expenses stay unmistakable.</p>
+            <h4 data-i18n="themes.t4Title">Colorblind-Safe</h4>
+            <p data-i18n="themes.t4Desc">Distinct, accessible color pairings paired with clear icons so income and expenses stay unmistakable.</p>
           </div>
         </div>
 
         <div class="personalize-strip">
-          <span class="meta-pill">Light, Dark &amp; System Modes</span>
-          <span class="meta-pill">Left- &amp; Right-Handed Layout</span>
-          <span class="meta-pill">4 Font Sizes (88%–130%)</span>
-          <span class="meta-pill">Daily Reminder Quick Buttons</span>
-          <span class="meta-pill">10 Offline Languages + Arabic RTL</span>
+          <span class="meta-pill" data-i18n="themes.p1">Light, Dark &amp; System Modes</span>
+          <span class="meta-pill" data-i18n="themes.p2">Left- &amp; Right-Handed Layout</span>
+          <span class="meta-pill" data-i18n="themes.p3">4 Font Sizes (88%–130%)</span>
+          <span class="meta-pill" data-i18n="themes.p4">Daily Reminder Quick Buttons</span>
+          <span class="meta-pill" data-i18n="themes.p5">10 Offline Languages + Arabic RTL</span>
         </div>
-        <p class="section-sub" style="text-align: center; margin-top: 16px; font-size: 0.86rem;">
+        <p class="section-sub" style="text-align: center; margin-top: 16px; font-size: 0.86rem;" data-i18n="themes.langsNote">
           Instant offline switching across English, Filipino, Indonesian, Japanese, French, Arabic (RTL), German,
           Simplified Chinese, Hindi, and Spanish.
         </p>
@@ -2203,51 +2646,60 @@
     <section id="faq" class="section section-surface">
       <div class="container">
         <div class="section-head centered">
-          <div class="section-kicker">Frequently Asked Questions</div>
-          <h2 class="section-title">Quick answers about QuickTally.</h2>
+          <div class="section-kicker" data-i18n="faq.kicker">Frequently Asked Questions</div>
+          <h2 class="section-title" data-i18n="faq.title">Quick answers about QuickTally.</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Does QuickTally require an account or internet connection?</summary>
-            <p>No. QuickTally works 100% offline with zero account creation, no cloud servers, and no ads. Your ledger,
+            <summary data-i18n="faq.q1">Does QuickTally require an account or internet connection?</summary>
+            <p data-i18n="faq.a1">No. QuickTally works 100% offline with zero account creation, no cloud servers, and no ads. Your ledger,
               budgets, Plans, App Lock, Ask QuickTally AI chat, and QuickRecap summaries all stay privately on your
               Android device.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How does Ask QuickTally’s 3-Tier On-Device AI work offline?</summary>
-            <p>Upgraded Ask QuickTally is 100% free and includes Open Full Chat with conversation history plus smart
+            <summary data-i18n="faq.q2">How does Ask QuickTally’s 3-Tier On-Device AI work offline?</summary>
+            <p data-i18n="faq.a2">Upgraded Ask QuickTally is 100% free and includes Open Full Chat with conversation history plus smart
               coaching prompts (“habit to change”, “unusual expenses”, “10% savings plan”, and more). It runs completely
               on-device across 3 tiers: Gemini Nano on supported phones, Instant Smart Insights (0 MB) always active,
               and an optional Qwen3 0.6B offline model download with built-in data and RAM safeguards.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How do Transaction Auto-Detect and Receipt Scanning work without the cloud?</summary>
-            <p>Transaction Auto-Detect is opt-in and runs 100% on-device using Android Notification Access strictly for
+            <summary data-i18n="faq.q3">How does Travel Tracker Mode handle currencies and trip budgets?</summary>
+            <p data-i18n="faq.a3">Travel Tracker Mode auto-converts foreign spending across 40 currencies using live rates with offline
+              caching and manual override. It tracks a separate Trip Budget (in home or travel currency) apart from
+              your monthly budget, automatically links and converts trip expenses from Receipt Scanner and Auto-Detect,
+              lets you filter Regular vs. Trip entries in Ledger or toggle Exclude Trips in Analytics, and creates
+              shareable Trip QuickRecaps with full Trip History when you end a trip.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">How do Transaction Auto-Detect and Receipt Scanning work without the cloud?</summary>
+            <p data-i18n="faq.a4">Transaction Auto-Detect is opt-in and runs 100% on-device using Android Notification Access strictly for
               the banking or wallet apps you choose (Google Wallet is free; extra banking apps are available in Pro).
               Multi-page Receipt Scanning uses local ML Kit OCR (and optional on-device Gemini Nano when available) so
               notification text and receipt photos are never uploaded to external servers.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How can I back up or transfer my data to a new device?</summary>
-            <p>QuickTally includes free automatic AES-256 encrypted backups (Daily, Weekly, or Monthly) saved as
+            <summary data-i18n="faq.q5">How can I back up or transfer my data to a new device?</summary>
+            <p data-i18n-html="faq.a5">QuickTally includes free automatic AES-256 encrypted backups (Daily, Weekly, or Monthly) saved as
               passphrase-protected <code>.qtbackup</code> files in your chosen folder and app vault. You can also import
               CSV, Excel (<code>.xlsx</code>), and ODS spreadsheets with column mapping and duplicate checks, or export
               your Ledger and Plans to CSV anytime.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Does QuickTally support tablets, foldables, and landscape mode?</summary>
-            <p>Yes. On tablets, foldables, and landscape screens, QuickTally adapts with 2-column split views, Docked
+            <summary data-i18n="faq.q6">Does QuickTally support tablets, foldables, and landscape mode?</summary>
+            <p data-i18n="faq.a6">Yes. On tablets, foldables, and landscape screens, QuickTally adapts with 2-column split views, Docked
               Quick Entry with hardware keyboard support, and a handedness-aware Navigation Rail.</p>
           </details>
 
           <details class="faq-item">
-            <summary>What is included in the Free version vs. QuickTally Pro?</summary>
-            <p>Core tracking, Google Wallet auto-detect, App Lock &amp; Privacy Shield, multi-page OCR, analytics,
+            <summary data-i18n="faq.q7">What is included in the Free version vs. QuickTally Pro?</summary>
+            <p data-i18n="faq.a7">Core tracking, Google Wallet auto-detect, App Lock &amp; Privacy Shield, multi-page OCR, analytics,
               upgraded Ask QuickTally Full Chat &amp; 3-Tier On-Device AI, automatic AES-256 encrypted backups,
               CSV/Excel/ODS import &amp; export, 10 languages, 10 Expense &amp; 5 Income categories, and 5 active Plans
               are free. Optional QuickTally Pro (Annual or
@@ -2257,8 +2709,8 @@
           </details>
 
           <details class="faq-item">
-            <summary>What Android permissions does QuickTally request?</summary>
-            <p>QuickTally follows a minimal-permission approach:
+            <summary data-i18n="faq.q8">What Android permissions does QuickTally request?</summary>
+            <p data-i18n-html="faq.a8">QuickTally follows a minimal-permission approach:
               <br>- <strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Requested only if you enable Daily
               Reminders, Plans Due Reminders, or Transaction Auto-Detect on Android 13+.
               <br>- <strong>Notification Access (Opt-in):</strong> Off by default; requested only if you enable
@@ -2277,8 +2729,8 @@
     <section id="download" class="section" style="padding-top: 48px;">
       <div class="container">
         <div class="cta-box">
-          <h2>Start tracking in seconds—privately.</h2>
-          <p>
+          <h2 data-i18n="cta.title">Start tracking in seconds—privately.</h2>
+          <p data-i18n="cta.desc">
             Private offline expense tracker, budget planner, bills &amp; auto-detect alerts. Built for fast one-handed
             phone control and productive tablet layouts on Android.
           </p>
@@ -2291,9 +2743,9 @@
                 <path d="M16.2 15.7l-2.9-2.9-8.7 9.1c.3.1.7.1 1.2-.2l10.4-6z" fill="#EA4335" />
                 <path d="M20.4 10.9l-3.4-2-3 3.1 3 3.1 3.4-2c.8-.5.8-1.7 0-2.2z" fill="#FBBC04" />
               </svg>
-              <span>Get QuickTally on Google Play (Closed Testing)</span>
+              <span data-i18n="cta.play">Get QuickTally on Google Play (Closed Testing)</span>
             </a>
-            <a href="#features" class="btn btn-outline-light">Explore All Features</a>
+            <a href="#features" class="btn btn-outline-light" data-i18n="cta.explore">Explore All Features</a>
           </div>
         </div>
       </div>
@@ -2311,16 +2763,17 @@
       </div>
 
       <div class="footer-links">
-        <a href="#features">Features</a>
-        <a href="#screens">Screenshots</a>
-        <a href="#compare">Compare</a>
-        <a href="#themes">Themes</a>
-        <a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#screens" data-i18n="nav.screens">Screenshots</a>
+        <a href="#compare" data-i18n="nav.compare">Compare</a>
+        <a href="#themes" data-i18n="nav.themes">Themes</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="nav.terms">Terms of Service</a>
+        <a href="mailto:orbotzzsupport@gmail.com">orbotzzsupport@gmail.com</a>
       </div>
 
-      <div>© 2026 QuickTally · Offline Expense Tracker</div>
+      <div data-i18n="footer.copy">© 2026 QuickTally by Orbotzz · Offline Expense Tracker</div>
     </div>
   </footer>
 
@@ -2338,7 +2791,7 @@
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
-        <span>Close</span>
+        <span data-i18n="lightbox.close">Close</span>
       </button>
     </div>
 
@@ -2363,8 +2816,117 @@
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script>
     (function () {
+      /* 1. Mobile Navigation Drawer */
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setMenuOpen(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          setMenuOpen(!mobileDrawer.classList.contains('is-open'));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+            setMenuOpen(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* 2. 10-Language Switcher (with Arabic RTL support) */
+      const langSelect = document.getElementById('langSelect');
+      const textNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+      const htmlNodes = Array.from(document.querySelectorAll('[data-i18n-html]'));
+      const englishText = {};
+      const englishHtml = {};
+      const supportedLangs = ['en', 'fil', 'id', 'ja', 'fr', 'ar', 'de', 'zh', 'hi', 'es'];
+
+      textNodes.forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (key && !(key in englishText)) {
+          englishText[key] = el.textContent;
+        }
+      });
+
+      htmlNodes.forEach(function (el) {
+        const key = el.getAttribute('data-i18n-html');
+        if (key && !(key in englishHtml)) {
+          englishHtml[key] = el.innerHTML;
+        }
+      });
+
+      function applyLanguage(lang, persist) {
+        const code = supportedLangs.indexOf(lang) !== -1 ? lang : 'en';
+        const dict = code === 'en' ? null : (window.QT_I18N && window.QT_I18N[code]) || null;
+
+        document.documentElement.lang = code;
+        document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+
+        textNodes.forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (!key) return;
+          el.textContent = (dict && dict[key]) ? dict[key] : (englishText[key] || el.textContent);
+        });
+
+        htmlNodes.forEach(function (el) {
+          const key = el.getAttribute('data-i18n-html');
+          if (!key) return;
+          el.innerHTML = (dict && dict[key]) ? dict[key] : (englishHtml[key] || el.innerHTML);
+        });
+
+        if (langSelect && langSelect.value !== code) {
+          langSelect.value = code;
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem('qt_lang', code);
+          } catch (err) {
+            /* ignore storage errors in restricted contexts */
+          }
+        }
+      }
+
+      if (langSelect) {
+        let initialLang = 'en';
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlLang = params.get('lang');
+          const savedLang = localStorage.getItem('qt_lang');
+          if (urlLang && supportedLangs.indexOf(urlLang) !== -1) {
+            initialLang = urlLang;
+          } else if (savedLang && supportedLangs.indexOf(savedLang) !== -1) {
+            initialLang = savedLang;
+          }
+        } catch (err) {
+          initialLang = 'en';
+        }
+
+        if (initialLang !== 'en') {
+          applyLanguage(initialLang, false);
+        }
+
+        langSelect.addEventListener('change', function () {
+          applyLanguage(langSelect.value, true);
+        });
+      }
+
+      /* 3. Fullscreen Screenshot Lightbox */
       const triggers = Array.from(
         document.querySelectorAll('.phone-mockup, #screens .screen-card, #screens .tablet-card, .spotlight-phone')
       ).filter(function (el) {
