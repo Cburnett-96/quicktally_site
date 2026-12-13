@@ -46,6 +46,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -56,6 +57,7 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     h1, h2, h3, h4, .brand {
@@ -152,7 +154,47 @@
       flex-shrink: 0;
     }
 
-    .header-cta {
+    .lang-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-select-wrap:hover,
+    .lang-select-wrap:focus-within {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .lang-select-wrap svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding-inline-end: 4px;
+      outline: none;
+      max-width: 122px;
+      text-overflow: ellipsis;
+    }
+
+    .btn.header-cta {
       display: none;
     }
 
@@ -461,24 +503,65 @@
       color: var(--primary);
     }
 
+    [dir="rtl"] .policy-block ul {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+
     @media (min-width: 768px) {
       .legal-card {
         padding: 40px 44px;
       }
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 1100px) {
       .nav-links {
         display: flex;
       }
 
-      .header-cta {
+      .btn.header-cta {
         display: inline-flex;
       }
 
       .menu-toggle,
       .mobile-drawer {
         display: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 1.02rem;
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .header-actions {
+        gap: 8px;
+      }
+
+      .lang-select-wrap {
+        padding: 0 8px;
+        gap: 4px;
+        height: 36px;
+      }
+
+      .lang-select {
+        max-width: 96px;
+        font-size: 0.8rem;
+      }
+
+      .menu-toggle {
+        width: 36px;
+        height: 36px;
       }
     }
   </style>
@@ -497,17 +580,42 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#screens">Screenshots</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="index.html#themes">Themes</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html" class="active" aria-current="page">Terms of Service</a>
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#screens" data-i18n="nav.screens">Screenshots</a>
+        <a href="index.html#compare" data-i18n="nav.compare">Compare</a>
+        <a href="index.html#themes" data-i18n="nav.themes">Themes</a>
+        <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" class="active" aria-current="page" data-i18n="nav.terms">Terms of Service</a>
       </nav>
 
       <div class="header-actions">
-        <a href="index.html#download" class="btn btn-primary btn-sm header-cta">Get on Android</a>
+        <div class="lang-select-wrap">
+          <svg class="lang-select-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Select website language">
+            <option value="en">English</option>
+            <option value="fil">Filipino</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">简体中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+          </select>
+          <svg class="lang-select-chevron" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 8 10 12 14 8" />
+          </svg>
+        </div>
+
+        <a href="index.html#download" class="btn btn-primary btn-sm header-cta" data-i18n="nav.getAndroid">Get on Android</a>
         <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false" aria-controls="mobileDrawer">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -522,18 +630,18 @@
 
     <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
       <div class="mobile-drawer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#screens">Screenshots</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="index.html#themes">Themes</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#screens" data-i18n="nav.screens">Screenshots</a>
+        <a href="index.html#compare" data-i18n="nav.compare">Compare</a>
+        <a href="index.html#themes" data-i18n="nav.themes">Themes</a>
+        <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
       </div>
       <div class="mobile-drawer-legal">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html" class="active" aria-current="page">Terms of Service</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" class="active" aria-current="page" data-i18n="nav.terms">Terms of Service</a>
       </div>
-      <a href="index.html#download" class="btn btn-primary mobile-drawer-cta">Get on Android</a>
+      <a href="index.html#download" class="btn btn-primary mobile-drawer-cta" data-i18n="nav.getAndroid">Get on Android</a>
     </div>
   </header>
 
@@ -542,26 +650,26 @@
     <section class="legal-hero">
       <div class="container">
         <div class="legal-hero-inner">
-          <span class="eyebrow">
+          <span class="eyebrow" data-i18n="terms.eyebrow">
             Legal · QuickTally App
           </span>
-          <h1>Terms of Service — QuickTally</h1>
-          <p class="legal-intro">
+          <h1 data-i18n="terms.title">Terms of Service — QuickTally</h1>
+          <p class="legal-intro" data-i18n="terms.intro">
             By downloading, installing, or using QuickTally (“the App”), you agree to these Terms of Service (“Terms”).
             If you do not agree, do not use the App.
           </p>
 
           <div class="meta-grid">
             <div class="meta-card">
-              <div class="meta-label">Effective Date</div>
-              <div class="meta-value">December 11, 2026</div>
+              <div class="meta-label" data-i18n="meta.effectiveLabel">Effective Date</div>
+              <div class="meta-value" data-i18n="meta.effectiveDate">December 11, 2026</div>
             </div>
             <div class="meta-card">
-              <div class="meta-label">Developer</div>
+              <div class="meta-label" data-i18n="meta.developerLabel">Developer</div>
               <div class="meta-value">Orbotzz</div>
             </div>
             <div class="meta-card">
-              <div class="meta-label">Contact</div>
+              <div class="meta-label" data-i18n="meta.contactLabel">Contact</div>
               <div class="meta-value"><a href="mailto:orbotzzsupport@gmail.com" class="inline-link">orbotzzsupport@gmail.com</a></div>
             </div>
           </div>
@@ -574,8 +682,8 @@
       <div class="container">
         <article class="legal-card">
           <div class="policy-block">
-            <h2>1. License &amp; Permitted Use</h2>
-            <p>
+            <h2 data-i18n="terms.s1Title">1. License &amp; Permitted Use</h2>
+            <p data-i18n="terms.s1Body">
               Orbotzz grants you a personal, non-exclusive, non-transferable, revocable license to use QuickTally for
               personal, non-commercial financial tracking in accordance with these Terms and Google Play’s Terms of
               Service. You agree not to reverse-engineer, redistribute, or attempt to bypass paid feature entitlements.
@@ -583,8 +691,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>2. Not Financial, Tax, or Legal Advice</h2>
-            <p>
+            <h2 data-i18n="terms.s2Title">2. Not Financial, Tax, or Legal Advice</h2>
+            <p data-i18n="terms.s2Body">
               QuickTally is a personal budgeting and record-keeping tool only. Analytics, recaps, recurring plan
               reminders, on-device AI assistant summaries, and auto-detected transaction drafts are provided for
               informational convenience and do not constitute financial, investment, accounting, tax, or legal advice.
@@ -594,8 +702,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>3. Transaction Auto-Detect &amp; Receipt Scanning Accuracy</h2>
-            <p>
+            <h2 data-i18n="terms.s3Title">3. Transaction Auto-Detect &amp; Receipt Scanning Accuracy</h2>
+            <p data-i18n="terms.s3Body">
               Optional features such as Transaction Auto-Detect (via Android Notification Access) and Receipt Scanning
               rely on notification text or image quality from third-party apps and merchants, which vary globally and
               may change without notice. QuickTally cannot guarantee 100% parsing accuracy or that every payment
@@ -605,25 +713,25 @@
           </div>
 
           <div class="policy-block">
-            <h2>4. QuickTally Pro Purchases, Trials &amp; Refunds</h2>
-            <p>
+            <h2 data-i18n="terms.s4Title">4. QuickTally Pro Purchases, Trials &amp; Refunds</h2>
+            <p data-i18n-html="terms.s4Intro">
               QuickTally offers optional paid upgrades (<strong>QuickTally Pro</strong>), including an Annual
               Subscription (which may include a free trial where eligible) and a one-time Lifetime Unlock, billed
               through <strong>Google Play</strong>:
             </p>
             <ul>
-              <li>
+              <li data-i18n-html="terms.s4Li1">
                 <strong>Subscriptions &amp; Auto-Renewal:</strong> Annual subscriptions renew automatically unless
                 canceled at least 24 hours before the end of the current billing period or free trial in your Google
                 Play account settings.
               </li>
-              <li>
+              <li data-i18n-html="terms.s4Li2">
                 <strong>Cancellation &amp; Downgrade:</strong> If a Pro subscription expires or is canceled, your
                 existing financial data remains intact and accessible on your device; Pro-only features (such as extra
                 auto-detect banking apps beyond Google Wallet, premium themes, extra widgets, and unlimited active
                 categories/plans) revert to Free tier limits non-destructively.
               </li>
-              <li>
+              <li data-i18n-html="terms.s4Li3">
                 <strong>Pricing &amp; Refunds:</strong> Prices are shown in Google Play in your local currency and may
                 change with advance notice where required by law. All billing, cancellations, and refund requests are
                 governed by <a href="https://support.google.com/googleplay/answer/2479637" target="_blank"
@@ -633,15 +741,15 @@
           </div>
 
           <div class="policy-block">
-            <h2>5. Local Data Responsibility, Backups &amp; App Lock</h2>
-            <p>Because QuickTally is an offline-first app with no cloud account servers:</p>
+            <h2 data-i18n="terms.s5Title">5. Local Data Responsibility, Backups &amp; App Lock</h2>
+            <p data-i18n="terms.s5Intro">Because QuickTally is an offline-first app with no cloud account servers:</p>
             <ul>
-              <li>
+              <li data-i18n="terms.s5Li1">
                 You are solely responsible for maintaining backups of your financial data (using QuickTally’s Encrypted
                 Backup or CSV Export features) and securely remembering your backup passphrase. Lost passphrases cannot
                 be recovered by Orbotzz.
               </li>
-              <li>
+              <li data-i18n="terms.s5Li2">
                 If you enable App Lock and forget your QuickTally PIN, Orbotzz cannot remotely reset or recover your
                 PIN.
               </li>
@@ -649,8 +757,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>6. Third-Party Services &amp; Trademarks</h2>
-            <p>
+            <h2 data-i18n="terms.s6Title">6. Third-Party Services &amp; Trademarks</h2>
+            <p data-i18n-html="terms.s6Body">
               QuickTally integrates with Android system services (such as Google Play Billing,
               <code>BiometricPrompt</code>, <code>NotificationListenerService</code>, ML Kit, and Android’s on-device
               Gemini Nano where supported). Third-party banking apps, wallets (including Google Wallet), and device
@@ -660,8 +768,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
-            <p>
+            <h2 data-i18n="terms.s7Title">7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+            <p data-i18n-html="terms.s7Body">
               QuickTally is provided <strong>“AS IS”</strong> and <strong>“AS AVAILABLE”</strong> without warranties of
               any kind, express or implied, including merchantability, fitness for a particular purpose, or
               uninterrupted/error-free operation. To the maximum extent permitted by applicable law, Orbotzz shall not
@@ -671,8 +779,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>8. Changes to These Terms</h2>
-            <p>
+            <h2 data-i18n="terms.s8Title">8. Changes to These Terms</h2>
+            <p data-i18n-html="terms.s8Body">
               We may update these Terms from time to time. Updated Terms will be published at <a
                 href="https://quicktally.orbotzz.com/terms" class="inline-link">https://quicktally.orbotzz.com/terms</a>
               with a revised Effective Date. Continued use of QuickTally after changes take effect constitutes
@@ -681,8 +789,8 @@
           </div>
 
           <div class="policy-block">
-            <h2>9. Contact</h2>
-            <p>
+            <h2 data-i18n="terms.s9Title">9. Contact</h2>
+            <p data-i18n-html="terms.s9Body">
               For questions regarding these Terms, please contact <a href="mailto:orbotzzsupport@gmail.com"
                 class="inline-link">orbotzzsupport@gmail.com</a>.
             </p>
@@ -690,8 +798,8 @@
         </article>
 
         <div class="cross-link-bar">
-          <span>Looking for how QuickTally handles your on-device data?</span>
-          <a href="privacy.html" class="inline-link">Read Privacy Policy →</a>
+          <span data-i18n="terms.crossPrompt">Looking for how QuickTally handles your on-device data?</span>
+          <a href="privacy.html" class="inline-link" data-i18n="terms.crossCta">Read Privacy Policy →</a>
         </div>
       </div>
     </section>
@@ -708,30 +816,35 @@
       </a>
 
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#compare" data-i18n="nav.compare">Compare</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="nav.terms">Terms of Service</a>
         <a href="mailto:orbotzzsupport@gmail.com">orbotzzsupport@gmail.com</a>
       </div>
 
-      <div>© 2026 QuickTally by Orbotzz · Offline Expense Tracker</div>
+      <div data-i18n="footer.copy">© 2026 QuickTally by Orbotzz · Offline Expense Tracker</div>
     </div>
   </footer>
 
+  <script src="legal-i18n.js"></script>
   <script>
     (function () {
       const btn = document.getElementById('menuToggle');
       const drawer = document.getElementById('mobileDrawer');
-      if (!btn || !drawer) return;
-      function toggle(open) {
-        drawer.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (btn && drawer) {
+        function toggle(open) {
+          drawer.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        btn.addEventListener('click', function () { toggle(!drawer.classList.contains('is-open')); });
+        drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { toggle(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { toggle(false); btn.focus(); } });
       }
-      btn.addEventListener('click', function () { toggle(!drawer.classList.contains('is-open')); });
-      drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { toggle(false); }); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { toggle(false); btn.focus(); } });
+      if (typeof window.initQtLegalI18n === 'function') {
+        window.initQtLegalI18n();
+      }
     })();
   </script>
 
